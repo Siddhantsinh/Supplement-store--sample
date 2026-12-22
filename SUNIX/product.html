@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suxnix - Product Page</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#10A150',
+                        brandOrange: '#F59A3D',
+                        brandNav: '#616872',
+                        brandText: '#1e293b'
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome API -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Interactive Leaf Hover Effect for the Product Image Container */
+        .leaf-hover-container {
+            cursor: pointer;
+            perspective: 1000px;
+        }
+        .leaf-hover-container .leaf-bg-effect {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.6) rotate(-20deg);
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); /* Bouncy elegant transition */
+            z-index: 5;
+            filter: drop-shadow(0 15px 20px rgba(16, 161, 80, 0.3));
+        }
+        .leaf-hover-container:hover .leaf-bg-effect {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1) rotate(5deg);
+        }
+        .leaf-hover-container .product-main-img {
+            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: 10;
+        }
+        .leaf-hover-container:hover .product-main-img {
+            transform: scale(1.08) translateY(-10px);
+            filter: drop-shadow(0px 30px 45px rgba(0,0,0,0.25));
+        }
+
+        /* Quantity Input Hide Arrows */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+
+<body class="bg-white overflow-x-hidden font-body text-slate-800">
+
+    <!-- Header Navigation (from index) -->
+    <header class="w-100 bg-white py-3 shadow-sm sticky-top" style="border-bottom: 1px solid #e9edf5; background: rgba(255,255,255,0.96); backdrop-filter: blur(4px);">
+        <div class="container-fluid px-4 px-lg-5">
+            <nav class="d-flex align-items-center justify-content-between flex-wrap py-0">
+                <div class="d-flex align-items-center gap-2">
+                    <a href="index.html" class="d-flex align-items-center text-decoration-none">
+                        <div class="rounded-circle d-flex justify-content-center align-items-center bg-white shadow-sm" style="width: 48px; height: 48px; border: 2px solid #10A150; color: #10A150;">
+                            <i class="fa-solid fa-hand-fist" style="font-size: 1.2rem;"></i>
+                        </div>
+                        <div class="ms-2 lh-1 d-flex flex-column align-items-start mt-1">
+                            <span class="fw-bold text-dark font-heading m-0 p-0" style="font-size: 1.7rem; letter-spacing: -1px; line-height: 1;">Suxnix<span style="color: #10A150;">.</span></span>
+                            <span class="text-secondary font-body mt-1" style="font-size: 0.75rem; font-weight: 500; letter-spacing: 0.5px;">Power Supplement</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="d-none d-lg-flex align-items-center justify-content-center gap-3" style="font-size: 15px; font-weight: 600; letter-spacing: 0.3px;">
+                    <a href="index.html" class="text-decoration-none nav-link-custom">Home</a>
+                    <a href="#" class="text-decoration-none nav-link-custom">Features</a>
+                    <a href="product.html" class="text-decoration-none nav-link-custom active" style="color: #10A150 !important;">Product</a>
+                    <a href="#" class="text-decoration-none nav-link-custom">Ingredient</a>
+                    <a href="#" class="text-decoration-none nav-link-custom">Pricing</a>
+                    <a href="#" class="text-decoration-none nav-link-custom">Shop</a>
+                    <a href="#" class="text-decoration-none nav-link-custom">Contacts</a>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#" class="position-relative text-gray-800 hover:text-brandOrange transition-all cart-icon" aria-label="Cart"><i class="fa-solid fa-cart-shopping fs-5"></i> <span class="badge bg-brandOrange text-white rounded-circle" style="position: absolute; top: -8px; right: -10px; width: 18px; height: 18px; font-size: 10px; border: 2px solid #fff;">2</span></a>
+                    <a href="#" class="text-gray-800 hover:text-brandOrange transition-all" aria-label="Search"><i class="fa-solid fa-magnifying-glass fs-5"></i></a>
+                    <button class="btn bg-brandGreen text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm d-lg-none" style="width: 44px; height: 44px; border: none;" aria-label="Menu" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"><i class="fa-solid fa-table-cells-large fs-5"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Offcanvas -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title font-heading fw-bold" id="mobileMenuLabel" style="font-size: 1.5rem; letter-spacing: -1px;">Suxnix<span style="color: #10A150;">.</span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column gap-3 font-body fw-bold" style="font-size: 1.1rem;">
+            <a href="index.html" class="text-decoration-none text-dark hover:text-brandOrange transition-colors">Home</a>
+            <a href="#" class="text-decoration-none text-dark hover:text-brandOrange transition-colors">Features</a>
+            <a href="product.html" class="text-decoration-none text-dark hover:text-brandOrange transition-colors">Product</a>
+            <a href="#" class="text-decoration-none text-dark hover:text-brandOrange transition-colors">Ingredient</a>
+            <a href="#" class="text-decoration-none text-dark hover:text-brandOrange transition-colors">Pricing</a>
+            <a href="#" class="text-decoration-none text-dark hover:text-brandOrange transition-colors">Shop</a>
+            <a href="#" class="text-decoration-none text-dark hover:text-brandOrange transition-colors">Contacts</a>
+        </div>
+    </div>
+
+    <!-- Page Title Breadcrumb Section -->
+    <section class="page-title-area position-relative py-4 py-md-5" style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+        <div class="container text-center py-5">
+            <h1 class="font-heading fw-bold text-dark text-uppercase mb-2 mb-md-3 scroll-animate fade-in-down" style="font-size: clamp(2.5rem, 5vw + 1rem, 3.5rem); letter-spacing: -1px;">Suxnix<span style="color: #10A150;">.</span></h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0 font-body fw-bold flex-wrap scroll-animate fade-in" style="font-size: clamp(0.85rem, 1.5vw, 1rem);">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-brandGreen text-decoration-none hover:text-brandOrange transition-colors">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#" class="text-brandGreen text-decoration-none hover:text-brandOrange transition-colors">Supplements</a></li>
+                    <li class="breadcrumb-item active text-secondary" aria-current="page">Protein Whey</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Main Product Details Section -->
+    <section class="product-details-area py-5">
+        <div class="container py-3">
+            <div class="row align-items-center align-items-lg-start gx-lg-5">
+                
+                <!-- Product Left: Image Gallery with LEAF HOVER EFFECT -->
+                <div class="col-12 col-lg-6 mb-5 mb-lg-0">
+                    <!-- High-End Container with Hover logic -->
+                    <div class="bg-gray-50 rounded-4 w-100 d-flex justify-content-center align-items-center position-relative leaf-hover-container border scroll-animate fade-in-left" style="min-height: 550px; background-color: #f8fafc; overflow: hidden; border-color: #e2e8f0 !important;">
+                        
+                        <!-- Floating Background Blob for aesthetics -->
+                        <div class="position-absolute bg-white rounded-circle z-0" style="width: 350px; height: 350px; filter: blur(40px); opacity: 0.6; pointer-events: none;"></div>
+
+                        <!-- Leaf Background Effect - Revealed on Hover -->
+                        <img src="assets/leaf.png" alt="Fresh Leaf Decor" class="position-absolute leaf-bg-effect start-50 top-50 w-100" style="max-width: 450px;">
+                        
+                        <!-- Leaf Background secondary (left side) for extra lushness -->
+                        <img src="assets/leaf.png" alt="Fresh Leaf Decor Extra" class="position-absolute leaf-bg-effect start-50 top-50" style="max-width: 300px; transform: translate(-100%, -40%) scale(0.6) rotate(-80deg) scaleX(-1); transition-delay: 0.05s;">
+
+                        <!-- Main Product Bottle -->
+                        <img src="assets/p3.webp" alt="Optimum Nutrition Protein Whey" class="img-fluid position-relative product-main-img drop-shadow-2xl" style="max-height: 480px; object-fit: contain;">
+                        
+                        <!-- Interactive Hint Badge -->
+                        <div class="position-absolute bottom-0 end-0 m-4 badge bg-white text-brandGreen p-2 px-3 rounded-pill shadow-sm d-flex align-items-center gap-2 z-20 d-none d-md-flex pointer-events-none" style="font-size: 0.8rem; border: 1px solid #e2e8f0;">
+                            <i class="fa-solid fa-hand-pointer animate-pulse"></i> Hover over product
+                        </div>
+                    </div>
+                    
+                    <!-- Thumbnail Gallery -->
+                    <div class="row mt-4 g-3 justify-content-center">
+                        <div class="col-3">
+                            <div class="border rounded-3 p-2 d-flex justify-content-center align-items-center cursor-pointer bg-white hover:border-brandGreen transition-all" style="border-width: 2px !important; border-color: #10A150 !important; height: 100px;">
+                                <img src="assets/p3.webp" class="img-fluid h-100 object-fit-contain" alt="Thumb 1">
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="border rounded-3 p-2 d-flex justify-content-center align-items-center cursor-pointer bg-white hover:border-brandGreen transition-all" style="border-width: 1px !important; border-color: #e2e8f0 !important; height: 100px;">
+                                <div class="text-secondary fw-bold" style="font-size: 0.8rem;">Label</div>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="border rounded-3 p-2 d-flex justify-content-center align-items-center cursor-pointer bg-white hover:border-brandGreen transition-all" style="border-width: 1px !important; border-color: #e2e8f0 !important; height: 100px;">
+                                <div class="text-secondary fw-bold" style="font-size: 0.8rem;">Nutrition</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Right: Details and Actions -->
+                <div class="col-12 col-lg-6 ps-lg-4">
+                    <div class="product-content">
+                        <!-- Brand / Category SCROLL ANIMATION -->
+                        <div class="mb-2 d-flex align-items-center gap-3 scroll-animate fade-in">
+                            <span class="badge text-uppercase font-heading fw-bold" style="background-color: #ebf7ed; color: #10A150; font-size: 0.8rem; padding: 6px 12px; letter-spacing: 1px;">Top Rated</span>
+                            <span class="text-secondary font-body fw-bold" style="font-size: 0.9rem;"><i class="fa-solid fa-check-circle text-brandGreen me-1"></i> In Stock</span>
+                        </div>
+
+                        <!-- Title SCROLL ANIMATION -->
+                        <h1 class="font-heading fw-bold text-dark text-uppercase mb-2 mb-md-3 scroll-animate fade-in-up delay-1" style="font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -1px;">Protein Whey</h1>
+
+                        <!-- Ratings SCROLL ANIMATION -->
+                        <div class="d-flex align-items-center mb-3 mb-md-4 pb-2 pb-md-3 border-bottom border-gray-200 flex-wrap scroll-animate fade-in-up delay-2">
+                            <div class="text-brandOrange d-flex gap-1" style="font-size: clamp(0.9rem, 2vw, 1.1rem);">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-regular fa-star-half-stroke"></i>
+                            </div>
+                            <span class="text-secondary ms-2 ms-md-3 font-body fw-bold" style="font-size: clamp(0.8rem, 1.5vw, 0.95rem);">(53 Customer Reviews)</span>
+                        </div>
+
+                        <!-- Price SCROLL ANIMATION -->
+                        <div class="price-box mb-3 mb-md-4 d-flex align-items-end gap-2 gap-md-3 flex-wrap scroll-animate zoom-in delay-1">
+                            <span class="font-heading fw-bold text-dark" style="font-size: clamp(2rem, 4vw, 3rem); line-height: 0.8;">$59.99</span>
+                            <span class="font-heading fw-bold text-secondary text-decoration-line-through mb-1" style="font-size: clamp(1.25rem, 2.5vw, 1.6rem);">$79.99</span>
+                        </div>
+
+                        <!-- Description SCROLL ANIMATION -->
+                        <p class="font-body text-secondary mb-4 mb-md-5 scroll-animate fade-in-left delay-1" style="line-height: 1.8; font-size: clamp(0.95rem, 1.5vw, 1.1rem); padding-right: clamp(0, 5%, 5%);">
+                            The first step to support your muscle growth! High-quality protein powder formulated with essential amino acids, promoting faster recovery and sustained energy. Blends effortlessly for a smooth, delicious shake.
+                        </p>
+
+                        <!-- Flavor Selection SCROLL ANIMATION -->
+                        <div class="mb-3 mb-md-4 scroll-animate fade-in-up delay-2">
+                            <h6 class="font-body fw-bold text-dark mb-2 mb-md-3" style="font-size: clamp(0.95rem, 1.5vw, 1rem);">Select Flavor:</h6>
+                            <div class="d-flex gap-2 gap-md-3 flex-wrap">
+                                <button class="btn border border-2 border-dark rounded bg-white text-dark fw-bold px-2 px-md-4" style="font-size: clamp(0.85rem, 1.2vw, 0.95rem); min-height: 40px;">Chocolate</button>
+                                <button class="btn border border-2 border-slate-200 rounded bg-white text-secondary fw-bold px-2 px-md-4" style="font-size: clamp(0.85rem, 1.2vw, 0.95rem); min-height: 40px;">Vanilla</button>
+                                <button class="btn border border-2 border-slate-200 rounded bg-white text-secondary fw-bold px-2 px-md-4" style="font-size: clamp(0.85rem, 1.2vw, 0.95rem); min-height: 40px;">Strawberry</button>
+                            </div>
+                        </div>
+
+                        <!-- Add to Cart / Actions SCROLL ANIMATION -->
+                        <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 gap-md-3 gap-lg-4 mb-4 mb-md-5 pb-3 pb-md-4 border-bottom border-gray-200 scroll-animate zoom-in delay-2">
+                            <!-- Quantity -->
+                            <div class="quantity-controls d-flex align-items-center border border-2 border-slate-200 rounded-pill p-1 bg-white" style="height: 44px; width: 100%; max-width: 130px;">
+                                <button class="btn border-0 h-100 px-2 px-md-3 text-secondary hover:text-brandOrange transition-colors bg-transparent" style="min-width: 40px;"><i class="fa-solid fa-minus"></i></button>
+                                <input type="number" class="form-control text-center border-0 fw-bold font-body fs-5 bg-transparent p-0 flex-grow-1" value="1" min="1" aria-label="Quantity" style="font-size: clamp(0.9rem, 1.5vw, 1rem);">
+                                <button class="btn border-0 h-100 px-2 px-md-3 text-secondary hover:text-brandGreen transition-colors bg-transparent" style="min-width: 40px;"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+
+                            <!-- Cart Button -->
+                            <button class="btn bg-brandOrange text-white rounded-pill fw-bold h-100 d-flex flex-grow-1 align-items-center justify-content-center gap-2 hover:-translate-y-1 hover:shadow-lg transition-all" style="min-height: 44px; min-width: 100%; font-size: clamp(0.9rem, 1.5vw, 1.1rem); box-shadow: 0 8px 25px rgba(245, 154, 61, 0.3);">
+                                <i class="fa-solid fa-cart-shopping"></i> <span class="d-none d-sm-inline">Add to Cart</span><span class="d-sm-none">Add</span>
+                            </button>
+                            
+                            <!-- Wishlist -->
+                            <button class="btn text-secondary border border-2 border-slate-200 rounded-circle d-flex justify-content-center align-items-center hover:bg-red-50 hover:text-red-500 hover:border-red-200 transition-all" style="width: 44px; height: 44px; min-width: 44px;">
+                                <i class="fa-regular fa-heart fs-5"></i>
+                            </button>
+                        </div>
+
+                        <!-- Meta Data SCROLL ANIMATION -->
+                        <div class="product-meta font-body text-secondary scroll-animate fade-in-left delay-2" style="font-size: clamp(0.85rem, 1.3vw, 0.95rem);">
+                            <div class="d-flex gap-2 mb-2 flex-wrap">
+                                <span class="fw-bold text-dark">SKU:</span>
+                                <span>ON-PR-WHEY-01</span>
+                            </div>
+                            <div class="d-flex gap-2 mb-2 flex-wrap">
+                                <span class="fw-bold text-dark">Categories:</span>
+                                <span><a href="#" class="text-secondary hover:text-brandGreen text-decoration-none">Supplements</a>, <a href="#" class="text-secondary hover:text-brandGreen text-decoration-none">Protein</a></span>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="fw-bold text-dark">Tags:</span>
+                                <span>Whey, Muscle, Health, Power</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Tabs Section SCROLL ANIMATION -->
+    <section class="product-tabs py-5 bg-white border-top border-gray-100 scroll-animate fade-in">
+        <div class="container py-4">
+            <!-- Nav Tabs SCROLL ANIMATION -->
+            <ul class="nav nav-pills justify-content-center gap-3 mb-5 border-bottom border-gray-200 pb-3 scroll-animate fade-in-up delay-1" id="productTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active rounded-pill px-4 fw-bold font-heading text-uppercase fs-5" style="letter-spacing: 0.5px;" data-bs-toggle="pill" data-bs-target="#desc" type="button" role="tab">Description</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4 fw-bold font-heading text-uppercase fs-5 text-secondary" style="letter-spacing: 0.5px;" data-bs-toggle="pill" data-bs-target="#info" type="button" role="tab">Additional Info</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4 fw-bold font-heading text-uppercase fs-5 text-secondary" style="letter-spacing: 0.5px;" data-bs-toggle="pill" data-bs-target="#reviews" type="button" role="tab">Reviews (53)</button>
+                </li>
+            </ul>
+
+            <!-- Tab Content SCROLL ANIMATION -->
+            <div class="tab-content scroll-animate fade-in-up delay-2" id="productTabContent">
+                <div class="tab-pane fade show active px-lg-5 text-secondary font-body" style="font-size: 1.05rem; line-height: 1.8;" id="desc" role="tabpanel">
+                    <p class="mb-4">Achieve your fitness goals with OPTIMUM NUTRITION Protein Whey. As the first step to support your muscle growth, this premium formula delivers 22g of high-quality protein per serving to help rebuild muscle fibers after an intense workout. With low fat (2.3g) and low sugar (3.1g), it seamlessly integrates into your structured diet plan.</p>
+                    <p>Ideal for early mornings naturally kickstarting your metabolism, pre-workouts for lasting energy, or immediately post-training. We utilize an advanced micro-filtration process ensuring a pure, clean powder that mixes instantly and goes down smoothly in an irresistible chocolate milkshake flavor.</p>
+                </div>
+                <div class="tab-pane fade px-lg-5" id="info" role="tabpanel">
+                    <table class="table table-bordered border-gray-200">
+                        <tbody>
+                            <tr><th class="bg-gray-50 text-dark w-25">Weight</th><td class="text-secondary">1.7 kg (3.75 lb)</td></tr>
+                            <tr><th class="bg-gray-50 text-dark">Servings</th><td class="text-secondary">53 Servings</td></tr>
+                            <tr><th class="bg-gray-50 text-dark">Flavors</th><td class="text-secondary">Chocolate Milkshake, Vanilla Ice Cream, Delicious Strawberry</td></tr>
+                            <tr><th class="bg-gray-50 text-dark">Dietary</th><td class="text-secondary">Vegetarian, Gluten-Free</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tab-pane fade px-lg-5" id="reviews" role="tabpanel">
+                    <p class="text-center fw-bold text-dark fs-5">Customer Reviews are currently hidden.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <!-- Footer Section -->
+    <footer class="footer-section position-relative" style="background: linear-gradient(135deg, #0f1013 0%, #1a1d22 100%); color: #a1a1aa; overflow: hidden;">
+        <!-- Blurred Leaves -->
+        <img src="assets/leaf.png" alt="Leaf Decoration" class="position-absolute z-0 d-none d-lg-block" style="width: 320px; left: -140px; top: 20%; filter: blur(5px); opacity: 0.3; pointer-events: none;">
+        <img src="assets/leaf.png" alt="Leaf Decoration" class="position-absolute z-0 d-none d-lg-block" style="width: 250px; right: -100px; bottom: -20px; transform: rotate(-90deg); filter: blur(4px); opacity: 0.3; pointer-events: none;">
+        
+        <!-- Main Footer Content -->
+        <div class="container position-relative z-10 py-4">
+            <div class="row align-items-center g-4">
+                
+                <!-- Column 1: Logo -->
+                <div class="col-6 col-md-auto">
+                    <a href="index.html" class="d-flex align-items-center text-decoration-none footer-logo-link">
+                        <div class="rounded-circle d-flex justify-content-center align-items-center bg-brandGreen shadow-sm"
+                            style="width: 40px; height: 40px; color: #0f1013; transition: all 0.3s ease;">
+                            <i class="fa-solid fa-hand-fist" style="font-size: 1.2rem;"></i>
+                        </div>
+                        <div class="ms-2 lh-1 d-flex flex-column align-items-start">
+                            <span class="fw-bold text-white font-heading m-0 p-0"
+                                style="font-size: 1.1rem; letter-spacing: -0.5px; line-height: 1; transition: all 0.3s ease;">Suxnix<span
+                                    style="color: #10A150;">.</span></span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Columns 2 & 3: Quick Links & Support (side by side) -->
+                <div class="col-12 col-md-auto d-flex gap-5">
+                    <!-- Quick Links -->
+                    <div>
+                        <h6 class="text-white font-heading fw-bold mb-2 text-uppercase" style="letter-spacing: 0.8px; font-size: 0.8rem; color: #10A150; transition: all 0.3s ease;">Quick Links</h6>
+                        <ul class="list-unstyled d-flex flex-column gap-1 font-body m-0" style="font-size: 0.95rem;">
+                            <li><a href="index.html" class="footer-text-link text-decoration-none">Home</a></li>
+                            <li><a href="product.html" class="footer-text-link text-decoration-none">Products</a></li>
+                            <li><a href="#" class="footer-text-link text-decoration-none">About Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Support -->
+                    <div>
+                        <h6 class="text-white font-heading fw-bold mb-2 text-uppercase" style="letter-spacing: 0.8px; font-size: 0.8rem; color: #10A150; transition: all 0.3s ease;">Support</h6>
+                        <ul class="list-unstyled d-flex flex-column gap-1 font-body m-0" style="font-size: 0.95rem;">
+                            <li><a href="#" class="footer-text-link text-decoration-none">Help Center</a></li>
+                            <li><a href="#" class="footer-text-link text-decoration-none">Blog</a></li>
+                            <li><a href="#" class="footer-text-link text-decoration-none">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 4: Contact Info -->
+                <div class="col-12 col-md-auto ms-md-auto">
+                    <h6 class="text-white font-heading fw-bold mb-2 text-uppercase" style="letter-spacing: 0.8px; font-size: 0.8rem; color: #10A150; transition: all 0.3s ease;">Contact</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-1 font-body m-0" style="font-size: 0.95rem;">
+                        <li class="d-flex align-items-center gap-2 footer-contact-item">
+                            <i class="fa-solid fa-phone text-brandGreen" style="font-size: 0.85rem; min-width: 16px; transition: all 0.3s ease;"></i>
+                            <a href="tel:+13165550116" class="footer-text-link text-decoration-none">+1 (316) 555-0116</a>
+                        </li>
+                        <li class="d-flex align-items-center gap-2 footer-contact-item">
+                            <i class="fa-solid fa-envelope text-brandGreen" style="font-size: 0.85rem; min-width: 16px; transition: all 0.3s ease;"></i>
+                            <a href="mailto:Suxnix@example.com" class="footer-text-link text-decoration-none">Suxnix@example.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social Icons -->
+                <div class="col-6 col-md-auto d-flex gap-2 order-md-last ms-md-auto justify-content-end">
+                    <a href="#" class="social-icon text-decoration-none" aria-label="Facebook" title="Follow us on Facebook" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-icon text-decoration-none" aria-label="Twitter" title="Follow us on Twitter" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-icon text-decoration-none" aria-label="Instagram" title="Follow us on Instagram" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-icon text-decoration-none" aria-label="LinkedIn" title="Connect on LinkedIn" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer Divider -->
+            <hr class="my-3" style="border-color: rgba(255,255,255,0.1) !important;">
+
+            <!-- Footer Bottom Bar -->
+            <div class="row align-items-center justify-content-between g-3">
+                <!-- Copyright -->
+                <div class="col-12 col-md-auto">
+                    <p class="m-0 font-body text-zinc-400 text-center text-md-start" style="font-size: 0.9rem;">
+                        Copyright © 2025 <span class="text-white fw-bold">Suxnix</span>. All Rights Reserved.
+                    </p>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="col-12 col-md-auto d-flex align-items-center justify-content-center gap-2 flex-wrap">
+                    <span class="text-zinc-400" style="font-size: 0.85rem;">We Accept:</span>
+                    <div class="payment-methods d-flex gap-2">
+                        <div class="payment-icon" title="PayPal" style="width: 32px; height: 32px; font-size: 0.9rem;"><i class="fa-brands fa-cc-paypal"></i></div>
+                        <div class="payment-icon" title="Visa" style="width: 32px; height: 32px; font-size: 0.9rem;"><i class="fa-brands fa-cc-visa"></i></div>
+                        <div class="payment-icon" title="Mastercard" style="width: 32px; height: 32px; font-size: 0.9rem;"><i class="fa-brands fa-cc-mastercard"></i></div>
+                        <div class="payment-icon" title="American Express" style="width: 32px; height: 32px; font-size: 0.9rem;"><i class="fa-brands fa-cc-amex"></i></div>
+                        <div class="payment-icon" title="Discover" style="width: 32px; height: 32px; font-size: 0.9rem;"><i class="fa-brands fa-cc-discover"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll up Action button -->
+    <a href="#" class="scroll-to-top position-fixed rounded-circle bg-brandGreen text-white d-flex justify-content-center align-items-center hover:bg-green-700 transition shadow-lg z-[99]" style="bottom: 30px; right: 30px; width: 50px; height: 50px;" aria-label="Scroll Top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </a>
+
+    <!-- Custom inline script for handling custom nav pill styling in bootstrap -->
+    <script>
+        document.querySelectorAll('button[data-bs-toggle="pill"]').forEach(btn => {
+            btn.addEventListener('shown.bs.tab', function (e) {
+                document.querySelectorAll('button[data-bs-toggle="pill"]').forEach(b => {
+                    b.classList.remove('bg-brandGreen', 'text-white');
+                    b.classList.add('text-secondary');
+                    if(b.classList.contains('active')) {
+                        b.classList.add('bg-brandGreen', 'text-white');
+                        b.classList.remove('text-secondary', 'bg-primary');
+                    }
+                });
+            });
+            // trigger first load colors
+            if(btn.classList.contains('active')) {
+                btn.classList.add('bg-brandGreen', 'text-white');
+                btn.classList.remove('text-secondary');
+            }
+        });
+    </script>
+    <style>
+        .nav-pills .nav-link.active {
+            background-color: #10A150 !important;
+            color: white !important;
+        }
+    </style>
+
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        // Get delay from class (delay-1 = 100ms, delay-2 = 200ms, etc.)
+                        const delayClass = Array.from(entry.target.classList).find(cls => cls.startsWith('delay-'));
+                        const delay = delayClass ? parseInt(delayClass.split('-')[1]) * 100 : 0;
+
+                        // Trigger animation with delay
+                        setTimeout(() => {
+                            entry.target.style.animationPlayState = 'running';
+                            entry.target.style.opacity = '1'; // Ensure opacity is set
+                        }, delay);
+
+                        // Stop observing after animation triggers
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all scroll-animate elements
+            // Observe all scroll-animate elements
+            document.querySelectorAll('.scroll-animate').forEach(element => {
+                observer.observe(element);
+            });
+
+            // Trigger animations for elements already in viewport on page load
+            setTimeout(() => {
+                document.querySelectorAll('.scroll-animate').forEach(element => {
+                    const rect = element.getBoundingClientRect();
+                    const isInViewport = rect.top <= window.innerHeight && rect.bottom >= 0;
+                    if (isInViewport) {
+                        const delayClass = Array.from(element.classList).find(cls => cls.startsWith('delay-'));
+                        const delay = delayClass ? parseInt(delayClass.split('-')[1]) * 100 : 0;
+                        setTimeout(() => {
+                            element.style.animationPlayState = 'running';
+                            element.style.opacity = '1';
+                        }, delay);
+                        observer.unobserve(element);
+                    }
+                });
+            }, 100);
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Scroll-to-top button functionality
+            const scrollToTopBtn = document.querySelector('.scroll-to-top');
+            if (scrollToTopBtn) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        scrollToTopBtn.classList.add('visible');
+                        scrollToTopBtn.style.display = 'flex';
+                        scrollToTopBtn.style.opacity = '1';
+                        scrollToTopBtn.style.transform = 'translateY(0)';
+                    } else {
+                        scrollToTopBtn.classList.remove('visible');
+                        scrollToTopBtn.style.opacity = '0';
+                        scrollToTopBtn.style.transform = 'translateY(20px)';
+                    }
+                });
+
+                scrollToTopBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suxnix - Power Supplement</title>
+
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#10A150',
+                        brandOrange: '#F59A3D',
+                        brandNav: '#616872',
+                        brandText: '#1e293b'
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Bootstrap 5 CSS (via CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome API -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-white overflow-x-hidden font-body text-slate-800">
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-bar position-fixed top-0 start-0 w-100 z-[100]" style="height: 3px; background: linear-gradient(90deg, var(--brand-green), var(--brand-orange)); transform: scaleX(0); transform-origin: left;"></div>
+
+    <!-- Header Navigation -->
+    <header class="w-100 bg-white py-3"
+        style="position: sticky; top: 0; z-index: 999; border-bottom: 1px solid #e9edf5; background: rgba(255,255,255,0.96); backdrop-filter: blur(4px);">
+        <div class="container-fluid px-4 px-lg-5">
+            <nav class="d-flex align-items-center justify-content-between flex-wrap py-0">
+                <div class="d-flex align-items-center gap-2">
+                    <a href="index.html" class="d-flex align-items-center text-decoration-none">
+                        <div class="rounded-circle d-flex justify-content-center align-items-center bg-white shadow-sm"
+                            style="width: 48px; height: 48px; border: 2px solid #10A150; color: #10A150;">
+                            <i class="fa-solid fa-hand-fist" style="font-size: 1.2rem;"></i>
+                        </div>
+                        <div class="ms-2 lh-1 d-flex flex-column align-items-start mt-1">
+                            <span class="fw-bold text-dark font-heading m-0 p-0"
+                                style="font-size: 1.7rem; letter-spacing: -1px; line-height: 1;">Suxnix<span
+                                    style="color: #10A150;">.</span></span>
+                            <span class="text-secondary font-body mt-1"
+                                style="font-size: 0.75rem; font-weight: 500; letter-spacing: 0.5px;">Power
+                                Supplement</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="d-none d-lg-flex align-items-center justify-content-center gap-3"
+                    style="font-size: 15px; font-weight: 600; letter-spacing: 0.3px;">
+                    <a href="index.html" class="text-decoration-none nav-link-professional">Home</a>
+                    <a href="#" class="text-decoration-none nav-link-professional">Features</a>
+                    <a href="product.html" class="text-decoration-none nav-link-professional">Product</a>
+                    <a href="#" class="text-decoration-none nav-link-professional">Ingredient</a>
+                    <a href="#" class="text-decoration-none nav-link-professional">Pricing</a>
+                    <a href="#" class="text-decoration-none nav-link-professional">Shop</a>
+                    <a href="#" class="text-decoration-none nav-link-professional">News</a>
+                    <a href="#" class="text-decoration-none nav-link-professional">Contacts</a>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <div class="position-relative">
+                        <a href="#" class="position-relative text-gray-800 hover:text-brandOrange transition-all cart-icon"
+                            aria-label="Cart" id="cartToggle"><i class="fa-solid fa-cart-shopping fs-5"></i> <span
+                                class="badge bg-brandOrange text-white rounded-circle"
+                                style="position: absolute; top: -8px; right: -10px; width: 18px; height: 18px; font-size: 10px; border: 2px solid #fff;">0</span></a>
+                        <!-- Cart Dropdown Menu -->
+                        <div class="cart-dropdown" id="cartDropdown" style="display: none;">
+                            <div class="cart-dropdown-header">
+                                <h6 class="m-0">Shopping Cart</h6>
+                                <button class="btn-close btn-close-sm" id="cartClose"></button>
+                            </div>
+                            <div class="cart-items">
+                                <p class="text-center text-muted py-4">Your cart is empty</p>
+                            </div>
+                            <div class="cart-dropdown-footer">
+                                <a href="product.html" class="btn btn-sm btn-outline-brandGreen w-100 mb-2">Continue Shopping</a>
+                                <a href="#" class="btn btn-sm btn-brandGreen text-white w-100">View Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="text-gray-800 hover:text-brandOrange transition-all" aria-label="Search"><i
+                            class="fa-solid fa-magnifying-glass fs-5"></i></a>
+                    <button
+                        class="btn bg-brandGreen text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm d-lg-none"
+                        style="width: 44px; height: 44px; border: none;" aria-label="Menu" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"><i
+                            class="fa-solid fa-table-cells-large fs-5"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Offcanvas -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title font-heading fw-bold" id="mobileMenuLabel" style="font-size: 1.5rem; letter-spacing: -1px;">Suxnix<span style="color: #10A150;">.</span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column gap-3 font-body fw-bold" style="font-size: 1.1rem;">
+            <a href="index.html" class="text-decoration-none text-dark nav-link-professional">Home</a>
+            <a href="#" class="text-decoration-none text-dark nav-link-professional">Features</a>
+            <a href="product.html" class="text-decoration-none text-dark nav-link-professional">Product</a>
+            <a href="#" class="text-decoration-none text-dark nav-link-professional">Ingredient</a>
+            <a href="#" class="text-decoration-none text-dark nav-link-professional">Pricing</a>
+            <a href="#" class="text-decoration-none text-dark nav-link-professional">Shop</a>
+            <a href="#" class="text-decoration-none text-dark nav-link-professional">News</a>
+            <a href="#" class="text-decoration-none text-dark nav-link-professional">Contacts</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section position-relative pt-3 pt-md-5 bg-white d-flex flex-column align-items-center"
+        style="min-height: 85vh; min-height: 100dvh;">
+
+        <div class="container text-center position-relative z-20 d-flex flex-column align-items-center mt-2 mt-sm-3 mt-md-5">
+
+            <!-- Subheading small-caps -->
+            <h5 class="text-brandOrange font-body fw-bold mb-2 mb-sm-3 mb-md-4 tracking-[0.15em] scroll-animate fade-in" style="font-size: clamp(11px, 1.8vw, 15px); letter-spacing: 1px;">
+                .. INCREASED ENERGY WITH SUXNIX ..
+            </h5>
+
+            <!-- Main Title Heading -->
+            <!-- We use Bootstrap & Tailwind classes to mirror the bold condensed look -->
+            <h1 class="font-heading fw-bold text-brandText mb-4 mb-md-5 px-2 px-md-0 title-main scroll-animate fade-in-up duration-slow"
+                style="text-shadow: 0px 4px 15px rgba(0,0,0,0.03); font-size: clamp(1.75rem, 5vw + 0.5rem, 6rem);">
+                MIX PROTEIN PROVIDED WAY<br class="d-none d-md-block"> TO GROWTH
+            </h1>
+
+            <!-- CTA Button Wrapper (Positioned to overlap the semicircle below) -->
+            <div class="cta-wrapper position-relative z-30 scroll-animate zoom-in" style="margin-bottom: clamp(-16px, -2vw, -26px);">
+                <a href="product.html"
+                    class="btn btn-shop bg-brandOrange text-white rounded-pill fw-bold cta-pulse"
+                    style="padding: clamp(9px, 1.5vw, 13px) clamp(20px, 4vw, 40px); font-size: clamp(12px, 1.8vw, 15px); border: 3px solid #ffffff; box-shadow: 0 8px 25px rgba(245, 154, 61, 0.4); min-height: 44px; display: inline-flex; align-items: center; justify-content: center;">
+                    Shop Now
+                </a>
+            </div>
+        </div>
+
+        <!-- Semantic Wrapper for Full-width Graphics Background -->
+        <div class="container-fluid px-0 w-100 position-relative d-flex justify-content-center hero-graphics-wrapper mt-3 mt-md-0"
+            style="overflow: hidden;">
+
+            <!-- Large Green Semicircle Element -->
+            <div class="green-semicircle position-relative shadow-inner-custom">
+
+                <!-- Main Product Bottles Image 
+                     AI Generated Asset included and blended into background -->
+                <img src="assets/bottles.webp" alt="Suxnix Supplement Bottles"
+                    class="position-absolute start-50 translate-middle-x product-image hero-element drop-shadow-2xl"
+                    style="filter: drop-shadow(0px 25px 35px rgba(0,0,0,0.25)); object-fit: contain;">
+
+            </div>
+
+            <!-- Floating Leaf & Decor Images Container (Desktop Only for better layout) -->
+            <!-- Left side floating element (Leaf) -->
+            <img src="assets/leaf.png" alt="Leaf Decoration"
+                class="floating-item leaf-1 position-absolute d-none d-xl-block">
+
+            <!-- Right side floating element (Leaf) -->
+            <img src="assets/leaf.png" alt="Leaf Decoration"
+                class="floating-item leaf-2 position-absolute d-none d-xl-block" style="transform: scaleX(-1);">
+
+            <!-- Bottom Left Item (Protein Scoop) -->
+            <img src="assets/scoop.png" alt="Powder Scoop"
+                class="floating-item scoop position-absolute d-none d-md-block">
+
+            <!-- Bottom Right Item (Matcha Bowl) -->
+            <img src="assets/bowl.png" alt="Matcha Bowl" class="floating-item bowl position-absolute d-none d-md-block">
+        </div>
+
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section py-5 bg-white border-top border-bottom overflow-hidden"
+        style="border-color: #f8fafc !important;">
+        <div class="container-fluid px-0 mb-3 mt-3">
+            <!-- Section Header -->
+            <div class="d-flex align-items-center justify-content-center mb-4 mb-md-5 flex-wrap gap-2">
+                <div style="height: 2px; width: clamp(40px, 10vw, 60px); background-color: #F59A3D;"></div>
+                <h6 class="m-0 font-body fw-bold text-uppercase scroll-animate fade-in px-2"
+                    style="color: #334155; font-size: clamp(12px, 1.5vw, 15px); letter-spacing: 1.5px; white-space: nowrap;">Perfect Brand Is Featured On</h6>
+                <div style="height: 2px; width: clamp(40px, 10vw, 60px); background-color: #F59A3D;"></div>
+            </div>
+
+            <!-- Scrolling Logos Row -->
+            <div class="position-relative w-100 mx-auto" style="max-width: 1920px;">
+                <!-- Left/Right Fading Edges to make scrolling look professional -->
+                <div class="position-absolute start-0 top-0 bottom-0 z-10"
+                    style="width: 120px; background: linear-gradient(to right, white, transparent);"></div>
+                <div class="position-absolute end-0 top-0 bottom-0 z-10"
+                    style="width: 120px; background: linear-gradient(to left, white, transparent);"></div>
+
+                <!-- Scrolling Marquee Inner -->
+                <div class="animate-marquee d-flex align-items-center py-2 py-md-3 gap-3 gap-md-5 pe-5">
+                    <!-- GROUP 1 -->
+                    <!-- Qlik -->
+                    <div
+                        class="brand-logo d-flex align-items-center hover:scale-110 transition-transform duration-300 cursor-pointer">
+                        <span class="fw-bold"
+                            style="color: #545454; font-size: 26px; font-family: 'Inter', sans-serif; letter-spacing: -0.5px;">Qlik</span>
+                        <svg class="ms-1" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="10" cy="10" r="7" stroke="#54b948" stroke-width="3.5" />
+                            <circle cx="10" cy="10" r="2.5" fill="#54b948" />
+                            <rect x="14" y="14" width="4.5" height="4.5" rx="1" transform="rotate(45 14 14)"
+                                fill="#54b948" />
+                        </svg>
+                    </div>
+
+                    <!-- Walmart -->
+                    <div
+                        class="brand-logo d-flex align-items-center hover:scale-110 transition-transform duration-300 cursor-pointer">
+                        <span class="fw-bold"
+                            style="color: #0071ce; font-size: 26px; font-family: 'Inter', sans-serif; letter-spacing: -0.5px;">Walmart</span>
+                        <svg class="ms-2" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 2v5m0 10v5M20.66 7l-4.33 2.5M3.34 17l4.33-2.5M20.66 17l-4.33-2.5M3.34 7l4.33 2.5"
+                                stroke="#ffc220" stroke-width="3" stroke-linecap="round" />
+                        </svg>
+                    </div>
+
+                    <!-- Paysafe -->
+                    <div
+                        class="brand-logo d-flex align-items-center hover:scale-110 transition-transform duration-300 cursor-pointer">
+                        <span class="fw-bold"
+                            style="color: #1a1a2e; font-size: 26px; font-family: 'Inter', sans-serif; letter-spacing: -0.5px;">Paysafe</span>
+                        <span class="d-flex flex-column justify-content-center ms-1 gap-1" style="height: 26px;">
+                            <span class="rounded-circle"
+                                style="width: 6px; height: 6px; background-color: #00a4e4;"></span>
+                            <span class="rounded-circle"
+                                style="width: 6px; height: 6px; background-color: #e90052;"></span>
+                        </span>
+                    </div>
+
+                    <!-- mollie -->
+                    <div
+                        class="brand-logo d-flex align-items-center hover:scale-110 transition-transform duration-300 cursor-pointer">
+                        <span class="fw-bold"
+                            style="color: #000; font-size: 30px; font-family: 'Inter', sans-serif; letter-spacing: -1px;">mollie</span>
+                    </div>
+
+                    <!-- Square -->
+                    <div
+                        class="brand-logo d-flex align-items-center hover:scale-110 transition-transform duration-300 cursor-pointer">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="20" height="20" rx="4" stroke="#2b2b2b" stroke-width="4" />
+                            <rect x="9" y="9" width="6" height="6" rx="1" fill="#2b2b2b" />
+                        </svg>
+                        <span class="ms-1"
+                            style="color: #545454; font-size: 26px; font-family: 'Inter', sans-serif; letter-spacing: -0.5px; font-weight: 500;">Square</span>
+                    </div>
+
+                    <!-- Qlik -->
+                    <div
+                        class="brand-logo d-flex align-items-center hover:scale-110 transition-transform duration-300 cursor-pointer">
+                        <span class="fw-bold"
+                            style="color: #545454; font-size: 26px; font-family: 'Inter', sans-serif; letter-spacing: -0.5px;">Qlik</span>
+                        <svg class="ms-1" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="10" cy="10" r="7" stroke="#54b948" stroke-width="3.5" />
+                            <circle cx="10" cy="10" r="2.5" fill="#54b948" />
+                            <rect x="14" y="14" width="4.5" height="4.5" rx="1" transform="rotate(45 14 14)"
+                                fill="#54b948" />
+                        </svg>
+                    </div>
+
+                    <!-- GROUP 2 (DUPLICATED FOR SEAMLESS LOOP) -->
+                    <!-- Qlik -->
+                    <div
+                        class="brand-logo d-flex align-items-center hover:scale-110 transition-transform duration-300 cursor-pointer">
+                        <span class="fw-bold"
+                            style="color: #545454; font-size: 26px; font-family: 'Inter', sans-serif; letter-spacing: -0.5px;">Qlik</span>
+                        <svg class="ms-1" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="10" cy="10" r="7" stroke="#54b948" stroke-width="3.5" />
+                            <circle cx="10" cy="10" r="2.5" fill="#54b948" />
+                            <rect x="14" y="14" width="4.5" height="4.5" rx="1" transform="rotate(45 14 14)"
+                                fill="#54b948" />
+                        </svg>
+                    </div>
+
+                    <!-- Walmart -->
+                    <div
+                        class="brand-logo d-flex align-items-center hover:scale-110 transition-transform duration-300 cursor-pointer">
+                        <span class="fw-bold"
+                            style="color: #0071ce; font-size: 26px; font-family: 'Inter', sans-serif; letter-spacing: -0.5px;">Walmart</span>
+                        <svg class="ms-2" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 2v5m0 10v5M20.66 7l-4.33 2.5M3.34 17l4.33-2.5M20.66 17l-4.33-2.5M3.34 7l4.33 2.5"
+                                stroke="#ffc220" stroke-width="3" stroke-linecap="round" />
+                        </svg>
+                    </div>
+
+                    <!-- Paysafe -->
+                    <div
+                        class="brand-logo d-flex align-items-center hover:scale-110 transition-transform duration-300 cursor-pointer">
+                        <span class="fw-bold"
+                            style="color: #1a1a2e; font-size: 26px; font-family: 'Inter', sans-serif; letter-spacing: -0.5px;">Paysafe</span>
+                        <span class="d-flex flex-column justify-content-center ms-1 gap-1" style="height: 26px;">
+                            <span class="rounded-circle"
+                                style="width: 6px; height: 6px; background-color: #00a4e4;"></span>
+                            <span class="rounded-circle"
+                                style="width: 6px; height: 6px; background-color: #e90052;"></span>
+                        </span>
+                    </div>
+
+                    <!-- mollie -->
+                    <div
+                        class="brand-logo d-flex align-items-center hover:scale-110 transition-transform duration-300 cursor-pointer">
+                        <span class="fw-bold"
+                            style="color: #000; font-size: 30px; font-family: 'Inter', sans-serif; letter-spacing: -1px;">mollie</span>
+                    </div>
+
+                    <!-- Square -->
+                    <div
+                        class="brand-logo d-flex align-items-center hover:scale-110 transition-transform duration-300 cursor-pointer">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="20" height="20" rx="4" stroke="#2b2b2b" stroke-width="4" />
+                            <rect x="9" y="9" width="6" height="6" rx="1" fill="#2b2b2b" />
+                        </svg>
+                        <span class="ms-1"
+                            style="color: #545454; font-size: 26px; font-family: 'Inter', sans-serif; letter-spacing: -0.5px; font-weight: 500;">Square</span>
+                    </div>
+
+                    <!-- Qlik -->
+                    <div
+                        class="brand-logo d-flex align-items-center hover:scale-110 transition-transform duration-300 cursor-pointer">
+                        <span class="fw-bold"
+                            style="color: #545454; font-size: 26px; font-family: 'Inter', sans-serif; letter-spacing: -0.5px;">Qlik</span>
+                        <svg class="ms-1" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="10" cy="10" r="7" stroke="#54b948" stroke-width="3.5" />
+                            <circle cx="10" cy="10" r="2.5" fill="#54b948" />
+                            <rect x="14" y="14" width="4.5" height="4.5" rx="1" transform="rotate(45 14 14)"
+                                fill="#54b948" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features & Product Display Section -->
+    <section class="features-product-section position-relative py-5"
+        style="background-color: #10A150; overflow: hidden; min-height: 550px;">
+
+        <!-- Abstract Faint Background Patterns -->
+        <div class="position-absolute top-0 start-0 w-100 h-100 z-0 opacity-10" style="pointer-events: none;">
+            <!-- Left Side Flower Burst Pattern -->
+            <svg class="position-absolute"
+                style="top: 20%; left: -5%; width: 400px; height: 400px; transform: rotate(15deg);"
+                viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="0.8">
+                <path d="M50 15 Q55 50 50 85 M15 50 Q50 55 85 50 M25 25 Q50 50 75 75 M25 75 Q50 50 75 25"
+                    stroke-linecap="round" />
+                <circle cx="50" cy="50" r="12" stroke-dasharray="2 4" />
+                <circle cx="50" cy="50" r="30" stroke-dasharray="4 8" />
+                <circle cx="50" cy="50" r="45" stroke-dasharray="2 6" />
+            </svg>
+            <!-- Right Side Dandelion Burst Pattern -->
+            <svg class="position-absolute"
+                style="top: -10%; right: 10%; width: 450px; height: 450px; transform: rotate(-15deg);"
+                viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="0.6">
+                <path
+                    d="M50 5 L50 95 M5 50 L95 50 M18 18 L82 82 M18 82 L82 18 M33 10 L67 90 M67 10 L33 90 M10 33 L90 67 M10 67 L90 33"
+                    stroke-linecap="round" stroke-dasharray="8 6" />
+                <circle cx="50" cy="50" r="8" />
+            </svg>
+            <svg class="position-absolute"
+                style="bottom: 10%; right: -5%; width: 350px; height: 350px; transform: rotate(20deg);"
+                viewBox="0 0 100 100" fill="none" stroke="#ffffff" stroke-width="0.5">
+                <path d="M50 10 Q52 50 50 90 M10 50 Q50 52 90 50 M22 22 Q50 50 78 78 M22 78 Q50 50 78 22"
+                    stroke-linecap="round" />
+                <circle cx="50" cy="50" r="20" stroke-dasharray="3 5" />
+            </svg>
+        </div>
+
+        <div class="container position-relative z-10 h-100 py-4 py-lg-5">
+            <div class="row align-items-center min-vh-50">
+
+                <!-- Left Side: Features Grid -->
+                <div class="col-12 col-lg-6 pb-5 pb-lg-0 mb-4 mb-lg-0 position-relative">
+
+                    <!-- Faint radial diagram background matching screenshot exactly -->
+                    <svg class="position-absolute z-0"
+                        style="top: 15%; left: -10%; width: 500px; height: 500px; pointer-events: none;"
+                        viewBox="0 0 200 200" fill="none" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1.5">
+                        <!-- Cross hairs -->
+                        <line x1="100" y1="0" x2="100" y2="200" />
+                        <line x1="0" y1="100" x2="200" y2="100" />
+                        <line x1="29.28" y1="29.28" x2="170.71" y2="170.71" />
+                        <line x1="29.28" y1="170.71" x2="170.71" y2="29.28" />
+                        <!-- Concentric dashed circles -->
+                        <circle cx="100" cy="100" r="40" stroke-dasharray="4 8" />
+                        <circle cx="100" cy="100" r="70" stroke-dasharray="8 12" />
+                        <circle cx="100" cy="100" r="95" stroke-dasharray="12 16" />
+                    </svg>
+
+                    <div class="row position-relative z-10" style="row-gap: 70px;">
+
+                        <!-- Feature 1: Multi Fruits Flavour SCROLL ANIMATION -->
+                        <div class="col-12 col-md-6 pe-md-4 scroll-animate fade-in-up">
+                            <div class="feature-item feature-card">
+                                <div class="position-relative mb-4 d-inline-flex justify-content-center align-items-center feature-icon"
+                                    style="width: 56px; height: 56px;">
+                                    <span class="position-absolute rounded-circle z-0"
+                                        style="width: 44px; height: 44px; background-color: #1aae5a; top: -2px; right: -4px;"></span>
+                                    <div class="position-relative z-10">
+                                        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffe01b"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 4v2" />
+                                            <path d="M10 4h4" />
+                                            <path d="M7 11c0-4 10-4 10 0" />
+                                            <path d="M7 15c0 4 10 4 10 0" />
+                                            <path d="M4 11h16v4H4z" />
+                                            <path d="M6 11v2M9 11v2M12 11v2M15 11v2" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h4 class="text-white font-heading fw-bold mb-2 text-uppercase"
+                                    style="font-size: 24px; letter-spacing: 0.5px;">Multi Fruits Flavour</h4>
+                                <p class="text-white font-body m-0"
+                                    style="font-size: 16px; opacity: 0.95; line-height: 1.6; font-weight: 500;">A thing
+                                    added to something else in<br>order to complete or enhance it.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 2: Flower Formula SCROLL ANIMATION -->
+                        <div class="col-12 col-md-6 ps-md-4 scroll-animate fade-in-up delay-1">
+                            <div class="feature-item feature-card">
+                                <div class="position-relative mb-4 d-inline-flex justify-content-center align-items-center feature-icon"
+                                    style="width: 56px; height: 56px;">
+                                    <span class="position-absolute rounded-circle z-0"
+                                        style="width: 44px; height: 44px; background-color: #1aae5a; top: -2px; right: -4px;"></span>
+                                    <div class="position-relative z-10">
+                                        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffe01b"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M9 4h6" />
+                                            <path d="M10 4v4l-4 10c-1 2 .5 3 2 3h8c1.5 0 3-1 2-3l-4-10V4" />
+                                            <path d="M6.5 15h11" />
+                                            <circle cx="12" cy="18" r="1.5" />
+                                            <circle cx="10" cy="13" r="1" />
+                                            <circle cx="13" cy="10" r="1" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h4 class="text-white font-heading fw-bold mb-2 text-uppercase"
+                                    style="font-size: 24px; letter-spacing: 0.5px;">Flower Formula</h4>
+                                <p class="text-white font-body m-0"
+                                    style="font-size: 16px; opacity: 0.95; line-height: 1.6; font-weight: 500;">A thing
+                                    added to something else in<br>order to complete or enhance it.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 3: Fishbone Diagram SCROLL ANIMATION -->
+                        <div class="col-12 col-md-6 pe-md-4 scroll-animate fade-in-up delay-2">
+                            <div class="feature-item feature-card">
+                                <div class="position-relative mb-4 d-inline-flex justify-content-center align-items-center feature-icon"
+                                    style="width: 56px; height: 56px;">
+                                    <span class="position-absolute rounded-circle z-0"
+                                        style="width: 44px; height: 44px; background-color: #1aae5a; top: -2px; right: -4px;"></span>
+                                    <div class="position-relative z-10">
+                                        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffe01b"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="6" r="2" />
+                                            <path d="M7 15c0-4 2-7 5-8h0c3 1 5 4 5 8a5 5 0 0 1-10 0z" />
+                                            <circle cx="12" cy="15" r="3" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h4 class="text-white font-heading fw-bold mb-2 text-uppercase"
+                                    style="font-size: 24px; letter-spacing: 0.5px;">Fishbone Diagram</h4>
+                                <p class="text-white font-body m-0"
+                                    style="font-size: 16px; opacity: 0.95; line-height: 1.6; font-weight: 500;">A thing
+                                    added to something else in<br>order to complete or enhance it.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 4: 100% Fat Blasting SCROLL ANIMATION -->
+                        <div class="col-12 col-md-6 ps-md-4 scroll-animate fade-in-up delay-3">
+                            <div class="feature-item feature-card">
+                                <div class="position-relative mb-4 d-inline-flex justify-content-center align-items-center feature-icon"
+                                    style="width: 56px; height: 56px;">
+                                    <span class="position-absolute rounded-circle z-0"
+                                        style="width: 44px; height: 44px; background-color: #1aae5a; top: -2px; right: -4px;"></span>
+                                    <div class="position-relative z-10">
+                                        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#ffe01b"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M7 4h10 M7 4l2.5 8-2.5 8 M17 4l-2.5 8 2.5 8 M7 20h10" />
+                                            <circle cx="12" cy="9.5" r="2" />
+                                            <path d="M12 11.5v5 M10.5 14h3" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h4 class="text-white font-heading fw-bold mb-2 text-uppercase"
+                                    style="font-size: 24px; letter-spacing: 0.5px;">100% Fat Blasting</h4>
+                                <p class="text-white font-body m-0"
+                                    style="font-size: 16px; opacity: 0.95; line-height: 1.6; font-weight: 500;">A thing
+                                    added to something else in<br>order to complete or enhance it.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Side: Product Presentation -->
+                <div
+                    class="col-12 col-lg-6 pos
+                    ition-relative d-flex justify-content-center align-items-center mt-5 mt-lg-0">
+                    <div class="position-relative w-100 max-w-md mx-auto d-flex justify-content-center align-items-center"
+                        style="max-width: 500px;">
+                        <!-- Bowl with Green mix -->
+                        <img src="assets/Powder bowl.webp" alt="Suxnix Supplement Bowl"
+                            class="img-fluid position-relative z-10 hover:scale-105 transition-transform duration-500 cursor-pointer"
+                            style="width: 95%; filter: drop-shadow(-15px 25px 35px rgba(0,0,0,0.3));">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase Layered Layout -->
+    <section class="product-showcase-section bg-white py-5 position-relative overflow-hidden">
+
+        <div class="container py-4 py-lg-5">
+
+            <!-- PRODUCT 1: Seriour Mass -->
+            <div class="row align-items-center mb-5 pb-5">
+                <div class="col-12 col-lg-6 position-relative d-flex justify-content-center align-items-center mb-5 mb-lg-0"
+                    style="min-height: 450px;">
+                    <!-- Dot Background -->
+                    <img src="assets/dsf.webp" alt="Dot Background"
+                        class="position-absolute start-50 translate-middle-x"
+                        style="width: 450px; max-width: 100%; z-index: 1;">
+                    <!-- Product Image -->
+                    <img src="assets/p1.webp" alt="Seriour Mass"
+                        class="img-fluid position-relative z-10 hover:scale-105 transition-transform duration-500"
+                        style="max-height: 380px; filter: drop-shadow(0px 25px 35px rgba(0,0,0,0.15));">
+                    <!-- Left Leaf Decoration -->
+                    <img src="assets/features_product_shape01.avif" alt="Left Shape Decoration"
+                        class="position-absolute z-20 d-none d-md-block"
+                        style="width: 200px; top: 50%; left: -20%; transform: translateY(-50%);">
+                </div>
+
+                <div class="col-12 col-lg-5 offset-lg-1 position-relative text-start">
+                    <!-- Faint Solid Circle behind details -->
+                    <div class="position-absolute rounded-circle z-0 d-none d-md-block"
+                        style="width: 180px; height: 180px; background-color: #ebf7ed; top: 15%; left: -8%;"></div>
+
+                    <div class="position-relative z-10 pe-md-4">
+                        <h2 class="font-heading fw-bold text-uppercase mb-3 mb-md-4"
+                            style="font-size: clamp(1.5rem, 4vw, 2.8rem); letter-spacing: -1px; color: #1e293b;">SERIOUR MASS</h2>
+                        <h6 class="fw-bold mb-3 mb-md-4 font-body" style="color: #334155; font-size: clamp(0.85rem, 1.5vw, 0.95rem);">High-strength,
+                            5000IU</h6>
+                        <p class="text-secondary mb-4 mb-md-5 font-body" style="line-height: 1.8; font-size: clamp(1rem, 1.5vw, 1.05rem);">Vitamin
+                            D3 supplements are commonly recommended for people at risk for vitamin D deficiency. Low
+                            vitamin D levels cause depression, fatigue, and muscle weakness.</p>
+
+                        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center flex-wrap gap-3 gap-sm-4">
+                            <a href="product.html"
+                                class="btn bg-brandGreen text-white rounded-pill fw-bold hover:scale-105 transition-transform duration-30"
+                                style="padding: clamp(10px, 2vw, 14px) clamp(24px, 4vw, 40px); font-size: clamp(13px, 1.5vw, 15px); box-shadow: 0 8px 20px rgba(16, 161, 80, 0.25); min-height: 44px; display: inline-flex; align-items: center; justify-content: center;">Shop
+                                Now</a>
+                            <div class="d-flex align-items-center gap-2 gap-md-3 flex-wrap">
+                                <span class="fw-bold text-dark font-heading" style="font-size: clamp(1.5rem, 3vw, 1.8rem);">$89.99</span>
+                                <span class="fw-bold text-decoration-line-through font-heading"
+                                    style="color: #f5a623; font-size: clamp(1rem, 2.5vw, 1.3rem); opacity: 0.85;">$117.99</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right side background shape -->
+                    <img src="assets/features_product_shape02.avif" alt="Right Shape Decoration"
+                        class="position-absolute z-0 d-none d-md-block" style="width: 150px; top: 10%; right: -30%;">
+                </div>
+            </div>
+
+            <!-- PRODUCT 2: Max Mass 3XL -->
+            <div class="row align-items-center flex-row-reverse mb-5 pb-5">
+                <div class="col-12 col-lg-6 position-relative d-flex justify-content-center align-items-center mb-5 mb-lg-0"
+                    style="min-height: 450px;">
+                    <!-- Dot Background -->
+                    <img src="assets/dsf.webp" alt="Dot Background"
+                        class="position-absolute start-50 translate-middle-x"
+                        style="width: 450px; max-width: 100%; z-index: 1;">
+                    <img src="assets/p2.webp" alt="Max Mass 3XL"
+                        class="img-fluid position-relative z-10 hover:scale-105 transition-transform duration-500"
+                        style="max-height: 380px; filter: drop-shadow(0px 25px 35px rgba(0,0,0,0.15));">
+                    <img src="assets/features_product_shape02.avif" alt="Right Shape Decoration"
+                        class="position-absolute z-20 d-none d-md-block"
+                        style="width: 200px; top: 50%; right: -20%; transform: translateY(-50%);">
+                </div>
+
+                <div class="col-12 col-lg-5 position-relative text-start me-auto">
+                    <div class="position-absolute rounded-circle z-0 d-none d-md-block"
+                        style="width: 180px; height: 180px; background-color: #ebf7ed; top: 15%; right: 10%;"></div>
+
+                    <div class="position-relative z-10 ps-md-4">
+                        <h2 class="font-heading fw-bold text-uppercase mb-4"
+                            style="font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -1px; color: #1e293b;">MAX MASS 3XL</h2>
+                        <h6 class="fw-bold mb-4 font-body" style="color: #334155; font-size: 0.95rem;">High-strength,
+                            4000IU</h6>
+                        <p class="text-secondary mb-5 font-body" style="line-height: 1.8; font-size: 1.05rem;">Vitamin
+                            D3 supplements are commonly recommended for people at risk for vitamin D deficiency. Low
+                            vitamin D levels cause depression, fatigue, and muscle weakness.</p>
+
+                        <div class="d-flex align-items-center flex-wrap gap-4">
+                            <a href="product.html"
+                                class="btn bg-brandGreen text-white rounded-pill fw-bold hover:scale-105 transition-transform duration-300"
+                                style="padding: 14px 40px; font-size: 15px; box-shadow: 0 8px 20px rgba(16, 161, 80, 0.25);">Shop
+                                Now</a>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="fw-bold text-dark font-heading" style="font-size: 1.8rem;">$69.99</span>
+                                <span class="fw-bold text-decoration-line-through font-heading"
+                                    style="color: #f5a623; font-size: 1.3rem; opacity: 0.85;">$89.99</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <img src="assets/features_product_shape01.avif" alt="Left Shape Decoration"
+                        class="position-absolute z-0 d-none d-md-block" style="width: 140px; top: -10%; left: -30%;">
+                </div>
+            </div>
+
+            <!-- PRODUCT 3: PROTEIN WHEY -->
+            <div class="row align-items-center mb-3">
+                <div class="col-12 col-lg-6 position-relative d-flex justify-content-center align-items-center mb-5 mb-lg-0"
+                    style="min-height: 450px;">
+                    <!-- Dot Background -->
+                    <img src="assets/dsf.webp" alt="Dot Background"
+                        class="position-absolute start-50 translate-middle-x"
+                        style="width: 450px; max-width: 100%; z-index: 1;">
+                    <img src="assets/p3.webp" alt="Protein Whey"
+                        class="img-fluid position-relative z-10 hover:scale-105 transition-transform duration-500"
+                        style="max-height: 380px; filter: drop-shadow(0px 25px 35px rgba(0,0,0,0.15));">
+                    <img src="assets/features_product_shape01.avif" alt="Left Shape Decoration"
+                        class="position-absolute z-20 d-none d-md-block"
+                        style="width: 200px; top: 50%; left: -10%; transform: translateY(-50%);">
+                </div>
+
+                <div class="col-12 col-lg-5 offset-lg-1 position-relative text-start">
+                    <!-- Faint Solid Circle behind details -->
+                    <div class="position-absolute rounded-circle z-0 d-none d-md-block"
+                        style="width: 180px; height: 180px; background-color: #ebf7ed; top: 15%; left: -8%;"></div>
+
+                    <div class="position-relative z-10 pe-md-4">
+                        <h2 class="font-heading fw-bold text-uppercase mb-4"
+                            style="font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -1px; color: #1e293b;">PROTEIN WHEY</h2>
+                        <h6 class="fw-bold mb-4 font-body" style="color: #334155; font-size: 0.95rem;">High-strength,
+                            4000IU</h6>
+                        <p class="text-secondary mb-5 font-body" style="line-height: 1.8; font-size: 1.05rem;">Vitamin
+                            D3 supplements are commonly recommended for people at risk for vitamin D deficiency. Low
+                            vitamin D levels cause depression, fatigue, and muscle weakness.</p>
+
+                        <div class="d-flex align-items-center flex-wrap gap-4">
+                            <a href="product.html"
+                                class="btn bg-brandGreen text-white rounded-pill fw-bold hover:scale-105 transition-transform duration-300"
+                                style="padding: 14px 40px; font-size: 15px; box-shadow: 0 8px 20px rgba(16, 161, 80, 0.25);">Shop
+                                Now</a>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="fw-bold text-dark font-heading" style="font-size: 1.8rem;">$59.99</span>
+                                <span class="fw-bold text-decoration-line-through font-heading"
+                                    style="color: #f5a623; font-size: 1.3rem; opacity: 0.85;">$79.99</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <img src="assets/features_product_shape02.avif" alt="Right Shape Decoration"
+                        class="position-absolute z-0 d-none d-md-block" style="width: 140px; top: 20%; right: -25%;">
+                </div>
+            </div>
+
+        </div>
+    </section>
+  <!-- Top Selling Products Section -->
+    <section class="top-selling-section py-5 bg-slate-50" style="background-color: #f8fafc;">
+        <div class="container py-4 py-lg-5">
+            <div class="row g-4 justify-content-center">
+
+                <!-- Product 1 -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="bg-white p-4 h-100 d-flex flex-column align-items-start rounded-4 shadow-sm product-card scroll-animate fade-in-up"
+                        style="border: 1px solid #f1f5f9;">
+                        <div class="w-100 mb-4 d-flex justify-content-center position-relative pt-4 image-overlay-container"
+                            style="height: 200px;">
+                            <div class="position-absolute bottom-0 z-0"
+                                style="width: 170px; height: 85px; background-color: #95befc; border-radius: 0 0 100px 100px;">
+                            </div>
+                            <img src="assets/B1.webp" alt="Serious Mass"
+                                class="position-relative z-10 img-fluid h-100 product-image-hover"
+                                style="object-fit: contain;">
+                            <div class="image-overlay">
+                                <span class="font-heading fw-bold">View Details</span>
+                            </div>
+                        </div>
+                        <h3 class="font-heading fw-bold text-uppercase mb-2 text-dark mt-2"
+                            style="font-size: 1.05rem; letter-spacing: 0.5px;">ANTIAGING AND LONGEVITY</h3>
+                        <p class="font-heading fw-bold mb-3" style="font-size: 1.15rem; color: #1e293b;">Tk 49.99</p>
+
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="text-brandOrange d-flex gap-1" style="font-size: 0.85rem;">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-regular fa-star-half-stroke"></i>
+                            </div>
+                            <span class="text-secondary ms-2 font-body" style="font-size: 0.85rem;">(30)</span>
+                        </div>
+
+                        <div class="mt-auto d-flex align-items-center gap-3">
+                            <a href="product.html"
+                                class="btn bg-brandGreen text-white rounded-circle d-flex justify-content-center align-items-center btn-professional flex-shrink-0 tooltip-professional"
+                                style="width: 44px; height: 44px;" data-tooltip="Add to Cart">
+                                <i class="fa-solid fa-basket-shopping"></i>
+                            </a>
+                            <a href="product.html"
+                                class="btn bg-brandOrange text-white rounded-pill fw-bold btn-professional px-4 cta-pulse"
+                                style="height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px;">
+                                <span>Buy Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="bg-white p-4 h-100 d-flex flex-column align-items-start rounded-4 shadow-sm product-card scroll-animate fade-in-up delay-1"
+                        style="border: 1px solid #f1f5f9;">
+                        <div class="w-100 mb-4 d-flex justify-content-center position-relative pt-4 image-overlay-container"
+                            style="height: 200px;">
+                            <div class="position-absolute bottom-0 z-0"
+                                style="width: 170px; height: 85px; background-color: #d5fffc; border-radius: 0 0 100px 100px;">
+                            </div>
+                            <img src="assets/B2.webp" alt="Amino Energy"
+                                class="position-relative z-10 img-fluid h-100 product-image-hover"
+                                style="object-fit: contain;">
+                            <div class="image-overlay">
+                                <span class="font-heading fw-bold">View Details</span>
+                            </div>
+                        </div>
+                        <h3 class="font-heading fw-bold text-uppercase mb-2 text-dark mt-2"
+                            style="font-size: 1.05rem; letter-spacing: 0.5px;">BOX FULL OF MUSCLES</h3>
+                        <p class="font-heading fw-bold mb-3" style="font-size: 1.15rem; color: #1e293b;">Tk 85.99</p>
+
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="text-brandOrange d-flex gap-1" style="font-size: 0.85rem;">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-regular fa-star-half-stroke"></i>
+                            </div>
+                            <span class="text-secondary ms-2 font-body" style="font-size: 0.85rem;">(30)</span>
+                        </div>
+
+                        <div class="mt-auto d-flex align-items-center gap-3">
+                            <a href="product.html"
+                                class="btn bg-brandGreen text-white rounded-circle d-flex justify-content-center align-items-center btn-professional flex-shrink-0 tooltip-professional"
+                                style="width: 44px; height: 44px;" data-tooltip="Add to Cart">
+                                <i class="fa-solid fa-basket-shopping"></i>
+                            </a>
+                            <a href="product.html"
+                                class="btn bg-brandOrange text-white rounded-pill fw-bold btn-professional px-4"
+                                style="height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px;">
+                                <span>Buy Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="bg-white p-4 h-100 d-flex flex-column align-items-start rounded-4 shadow-sm product-card scroll-animate fade-in-up delay-2"
+                        style="border: 1px solid #f1f5f9;">
+                        <div class="w-100 mb-4 d-flex justify-content-center position-relative pt-4 image-overlay-container"
+                            style="height: 200px;">
+                            <div class="position-absolute bottom-0 z-0"
+                                style="width: 170px; height: 85px; background-color: #223af2; border-radius: 0 0 100px 100px;">
+                            </div>
+                            <img src="assets/B3.webp" alt="Protein Powder"
+                                class="position-relative z-10 img-fluid h-100 product-image-hover"
+                                style="object-fit: contain;">
+                            <div class="image-overlay">
+                                <span class="font-heading fw-bold">View Details</span>
+                            </div>
+                        </div>
+                        <h3 class="font-heading fw-bold text-uppercase mb-2 text-dark mt-2"
+                            style="font-size: 1.05rem; letter-spacing: 0.5px;">PROTEIN WHEY</h3>
+                        <p class="font-heading fw-bold mb-3" style="font-size: 1.15rem; color: #1e293b;">Tk 75.99</p>
+
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="text-brandOrange d-flex gap-1" style="font-size: 0.85rem;">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-regular fa-star-half-stroke"></i>
+                            </div>
+                            <span class="text-secondary ms-2 font-body" style="font-size: 0.85rem;">(30)</span>
+                        </div>
+
+                        <div class="mt-auto d-flex align-items-center gap-3">
+                            <a href="product.html"
+                                class="btn bg-brandGreen text-white rounded-circle d-flex justify-content-center align-items-center btn-professional flex-shrink-0 tooltip-professional"
+                                style="width: 44px; height: 44px;" data-tooltip="Add to Cart">
+                                <i class="fa-solid fa-basket-shopping"></i>
+                            </a>
+                            <a href="product.html"
+                                class="btn bg-brandOrange text-white rounded-pill fw-bold btn-professional px-4"
+                                style="height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px;">
+                                <span>Buy Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="bg-white p-4 h-100 d-flex flex-column align-items-start rounded-4 shadow-sm product-card scroll-animate fade-in-up delay-3"
+                        style="border: 1px solid #f1f5f9;">
+                        <div class="w-100 mb-4 d-flex justify-content-center position-relative pt-4 image-overlay-container"
+                            style="height: 200px;">
+                            <div class="position-absolute bottom-0 z-0"
+                                style="width: 170px; height: 85px; background-color: #2ca716; border-radius: 0 0 100px 100px;">
+                            </div>
+                            <img src="assets/B4.webp" alt="Whey Gold"
+                                class="position-relative z-10 img-fluid h-100 product-image-hover"
+                                style="object-fit: contain;">
+                            <div class="image-overlay">
+                                <span class="font-heading fw-bold">View Details</span>
+                            </div>
+                        </div>
+                        <h3 class="font-heading fw-bold text-uppercase mb-2 text-dark mt-2"
+                            style="font-size: 1.05rem; letter-spacing: 0.5px;">PROTEIN POWDER 2KG</h3>
+                        <p class="font-heading fw-bold mb-3" style="font-size: 1.15rem; color: #1e293b;">Tk 85.99</p>
+
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="text-brandOrange d-flex gap-1" style="font-size: 0.85rem;">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-regular fa-star-half-stroke"></i>
+                            </div>
+                            <span class="text-secondary ms-2 font-body" style="font-size: 0.85rem;">(30)</span>
+                        </div>
+
+                        <div class="mt-auto d-flex align-items-center gap-3">
+                            <a href="product.html"
+                                class="btn bg-brandGreen text-white rounded-circle d-flex justify-content-center align-items-center btn-professional flex-shrink-0 tooltip-professional"
+                                style="width: 44px; height: 44px;" data-tooltip="Add to Cart">
+                                <i class="fa-solid fa-basket-shopping"></i>
+                            </a>
+                            <a href="product.html"
+                                class="btn bg-brandOrange text-white rounded-pill fw-bold btn-professional px-4"
+                                style="height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px;">
+                                <span>Buy Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section position-relative py-5 overflow-hidden">
+        <!-- Floating Leaves -->
+        <img src="assets/leaf.png" alt="Leaf Decor" class="position-absolute z-0 d-none d-lg-block floating-element" style="width: 130px; top: -50px; left: -10px; filter: blur(3px); opacity: 0.85;">
+        <img src="assets/leaf.png" alt="Leaf Decor" class="position-absolute z-0 d-none d-lg-block floating-element" style="width: 100px; top: -30px; right: 10px; filter: blur(1px); opacity: 0.7; transform: rotate(65deg);">
+        
+        <div class="container position-relative z-10">
+            <div class="row g-0 align-items-stretch bg-white rounded-4" style="border: 2px solid #f1f5f9; overflow: hidden;">
+                
+                <!-- Stat 1: Active Members -->
+                <div class="col-12 col-md-4 stat-item stat-divider d-flex flex-column justify-content-center align-items-center align-items-md-start scroll-animate fade-in-up">
+                    <div class="d-flex align-items-center gap-3 w-100 justify-content-center justify-content-md-start">
+                        <!-- Progress Circle -->
+                        <div class="flex-shrink-0 position-relative stat-circle-wrapper" style="width: 76px; height: 76px;">
+                            <svg width="76" height="76" viewBox="0 0 84 84" class="stat-circle" style="--stroke-offset: 79.2;">
+                                <defs>
+                                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#10A150;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#F59A3D;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="42" cy="42" r="36" fill="none" stroke="#f1f5f9" stroke-width="4.5" />
+                                <circle class="stat-circle-path" cx="42" cy="42" r="36" fill="none" stroke="url(#grad1)" stroke-width="4.5" stroke-dasharray="226.2" stroke-dashoffset="226.2" stroke-linecap="round" transform="rotate(-90 42 42)" />
+                                <text x="42" y="47" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b" class="font-heading stat-counter" data-target="65">0%</text>
+                            </svg>
+                        </div>
+                        <!-- Text Content -->
+                        <div class="stat-text">
+                            <h4 class="font-heading fw-bold mb-2 text-dark text-uppercase" style="font-size: 1.1rem; letter-spacing: 0.5px;">ACTIVE MEMBERS</h4>
+                            <p class="font-body text-secondary m-0" style="font-size: 0.9rem; opacity: 0.8; line-height: 1.4;">Yes we did it asap software</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stat 2: Projects Done -->
+                <div class="col-12 col-md-4 stat-item stat-divider d-flex flex-column justify-content-center align-items-center align-items-md-start scroll-animate fade-in-up delay-1">
+                    <div class="d-flex align-items-center gap-3 w-100 justify-content-center justify-content-md-start">
+                        <div class="flex-shrink-0 position-relative stat-circle-wrapper" style="width: 76px; height: 76px;">
+                            <svg width="76" height="76" viewBox="0 0 84 84" class="stat-circle" style="--stroke-offset: 22.6;">
+                                <defs>
+                                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#10A150;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#F59A3D;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="42" cy="42" r="36" fill="none" stroke="#f1f5f9" stroke-width="4.5" />
+                                <circle class="stat-circle-path" cx="42" cy="42" r="36" fill="none" stroke="url(#grad2)" stroke-width="4.5" stroke-dasharray="226.2" stroke-dashoffset="226.2" stroke-linecap="round" transform="rotate(-90 42 42)" />
+                                <text x="42" y="47" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b" class="font-heading stat-counter" data-target="90">0%</text>
+                            </svg>
+                        </div>
+                        <div class="stat-text">
+                            <h4 class="font-heading fw-bold mb-2 text-dark text-uppercase" style="font-size: 1.1rem; letter-spacing: 0.5px;">PROJECTS DONE</h4>
+                            <p class="font-body text-secondary m-0" style="font-size: 0.9rem; opacity: 0.8; line-height: 1.4;">Yes we did it asap software</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stat 3: Get Rewards -->
+                <div class="col-12 col-md-4 stat-item d-flex flex-column justify-content-center align-items-center align-items-md-start scroll-animate fade-in-up delay-2">
+                    <div class="d-flex align-items-center gap-3 w-100 justify-content-center justify-content-md-start">
+                        <div class="flex-shrink-0 position-relative stat-circle-wrapper" style="width: 76px; height: 76px;">
+                            <svg width="76" height="76" viewBox="0 0 84 84" class="stat-circle" style="--stroke-offset: 45.2;">
+                                <defs>
+                                    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#10A150;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#F59A3D;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="42" cy="42" r="36" fill="none" stroke="#f1f5f9" stroke-width="4.5" />
+                                <circle class="stat-circle-path" cx="42" cy="42" r="36" fill="none" stroke="url(#grad3)" stroke-width="4.5" stroke-dasharray="226.2" stroke-dashoffset="226.2" stroke-linecap="round" transform="rotate(-90 42 42)" />
+                                <text x="42" y="47" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b" class="font-heading stat-counter" data-target="80">0%</text>
+                            </svg>
+                        </div>
+                        <div class="stat-text">
+                            <h4 class="font-heading fw-bold mb-2 text-dark text-uppercase" style="font-size: 1.1rem; letter-spacing: 0.5px;">GET REWARDS</h4>
+                            <p class="font-body text-secondary m-0" style="font-size: 0.9rem; opacity: 0.8; line-height: 1.4;">Yes we did it asap software</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredients Section SCROLL ANIMATION -->
+    <section class="ingredients-section bg-white py-5 position-relative scroll-animate fade-in">
+        <div class="container py-lg-5">
+            <div class="row align-items-center">
+                <!-- Left: Large Image with Leaves -->
+                <div class="col-12 col-lg-5 mb-5 mb-lg-0 position-relative">
+                    <div class="position-relative d-flex justify-content-center">
+                        <img src="assets/B2.webp" alt="Protein Whey Bottle" class="img-fluid position-relative z-10"
+                            style="max-height: 550px; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15));">
+
+                        <!-- Floating Leaves Decor -->
+                        <img src="assets/leaf.png" alt="Leaf" class="position-absolute z-0"
+                            style="width: 140px; left: -10px; top: 10%; transform: rotate(-45deg); opacity: 0.9; filter: blur(1px);">
+                        <img src="assets/leaf.png" alt="Leaf" class="position-absolute z-20"
+                            style="width: 110px; left: -20px; bottom: 20%; transform: rotate(15deg);">
+                        <img src="assets/leaf.png" alt="Leaf" class="position-absolute z-0"
+                            style="width: 90px; right: -10px; bottom: 10%; transform: rotate(-75deg) scaleX(-1); opacity: 0.5;">
+                    </div>
+                </div>
+
+                <!-- Right: Structure and Content -->
+                <div class="col-12 col-lg-6 offset-lg-1 text-start">
+                    <!-- Subheading SCROLL ANIMATION -->
+                    <h5 class="text-brandOrange font-body fw-bold mb-3 text-uppercase scroll-animate fade-in-up delay-1"
+                        style="font-size: 13px; letter-spacing: 2px;">
+                        .. INCREASED ENERGY WITH SUXNIX ..
+                    </h5>
+                    <!-- Main Heading SCROLL ANIMATION -->
+                    <h2 class="font-heading fw-bold text-dark text-uppercase mb-5 scroll-animate fade-in-up delay-2"
+                        style="font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -1.5px; line-height: 1.1;">
+                        SUXNIX INGREDIENTS
+                    </h2>
+
+                    <div class="row g-5 mt-2">
+                        <!-- Feature 1 SCROLL ANIMATION -->
+                        <div class="col-12 col-md-6 scroll-animate fade-in-up">
+                            <div class="p-4 rounded-4 transition-all duration-300 hover:shadow-lg hover:-translate-y-2 border border-transparent hover:border-gray-100 hover:bg-white cursor-pointer h-100 group">
+                                <div class="mb-4">
+                                    <img src="assets/ingredients_item01_e2ff04ee-49fd-4493-8a4a-3c4ab47d124f.webp"
+                                        alt="Feature Shape" class="hexagon-img transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
+                                        style="width: 90px; height: 100px; object-fit: cover; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); background-color: #f1f5f9;">
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <span class="d-inline-block bg-brandOrange me-2 transition-colors duration-300 group-hover:bg-brandGreen"
+                                        style="width: 3px; height: 16px;"></span>
+                                    <h4 class="font-heading fw-bold text-dark text-uppercase m-0 transition-colors duration-300 group-hover:text-brandGreen"
+                                        style="font-size: 1.05rem; letter-spacing: 0.5px;">HELPS YOU STICK TO YOUR DIET</h4>
+                                </div>
+                                <p class="font-body text-secondary"
+                                    style="font-size: 0.95rem; line-height: 1.7; opacity: 0.85;">
+                                    A thing added to something else in order to complete or enhance it.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 2 SCROLL ANIMATION -->
+                        <div class="col-12 col-md-6 scroll-animate fade-in-up delay-1">
+                            <div class="p-4 rounded-4 transition-all duration-300 hover:shadow-lg hover:-translate-y-2 border border-transparent hover:border-gray-100 hover:bg-white cursor-pointer h-100 group">
+                                <div class="mb-4">
+                                    <img src="assets/ingredients_item02.webp" alt="Feature Shape" class="hexagon-img transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
+                                        style="width: 90px; height: 100px; object-fit: cover; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); background-color: #f1f5f9;">
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <span class="d-inline-block bg-brandOrange me-2 transition-colors duration-300 group-hover:bg-brandGreen"
+                                        style="width: 3px; height: 16px;"></span>
+                                    <h4 class="font-heading fw-bold text-dark text-uppercase m-0 transition-colors duration-300 group-hover:text-brandGreen"
+                                        style="font-size: 1.05rem; letter-spacing: 0.5px;">ONLY 3G NET CARBS IN EVERY JAR
+                                    </h4>
+                                </div>
+                                <p class="font-body text-secondary"
+                                    style="font-size: 0.95rem; line-height: 1.7; opacity: 0.85;">
+                                    A thing added to something else in order to complete or enhance it.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 3 SCROLL ANIMATION -->
+                        <div class="col-12 col-md-6 scroll-animate fade-in-up delay-2">
+                            <div class="p-4 rounded-4 transition-all duration-300 hover:shadow-lg hover:-translate-y-2 border border-transparent hover:border-gray-100 hover:bg-white cursor-pointer h-100 group">
+                                <div class="mb-4">
+                                    <img src="assets/ingredients_item03.webp" alt="Feature Shape" class="hexagon-img transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
+                                        style="width: 90px; height: 100px; object-fit: cover; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); background-color: #f1f5f9;">
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <span class="d-inline-block bg-brandOrange me-2 transition-colors duration-300 group-hover:bg-brandGreen"
+                                        style="width: 3px; height: 16px;"></span>
+                                    <h4 class="font-heading fw-bold text-dark text-uppercase m-0 transition-colors duration-300 group-hover:text-brandGreen"
+                                        style="font-size: 1.05rem; letter-spacing: 0.5px;">INGREDIENTS TO FUEL YOUR BODY
+                                    </h4>
+                                </div>
+                                <p class="font-body text-secondary"
+                                    style="font-size: 0.95rem; line-height: 1.7; opacity: 0.85;">
+                                    A thing added to something else in order to complete or enhance it.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 4 SCROLL ANIMATION -->
+                        <div class="col-12 col-md-6 scroll-animate fade-in-up delay-3">
+                            <div class="p-4 rounded-4 transition-all duration-300 hover:shadow-lg hover:-translate-y-2 border border-transparent hover:border-gray-100 hover:bg-white cursor-pointer h-100 group">
+                                <div class="mb-4">
+                                    <img src="assets/ingredients_item04.webp" alt="Feature Shape" class="hexagon-img transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
+                                        style="width: 90px; height: 100px; object-fit: cover; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); background-color: #f1f5f9;">
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <span class="d-inline-block bg-brandOrange me-2 transition-colors duration-300 group-hover:bg-brandGreen"
+                                        style="width: 3px; height: 16px;"></span>
+                                    <h4 class="font-heading fw-bold text-dark text-uppercase m-0 transition-colors duration-300 group-hover:text-brandGreen"
+                                        style="font-size: 1.05rem; letter-spacing: 0.5px;">CLEAN INGREDIENTS ONLY</h4>
+                                </div>
+                                <p class="font-body text-secondary"
+                                    style="font-size: 0.95rem; line-height: 1.7; opacity: 0.85;">
+                                    A thing added to something else in order to complete or enhance it.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why We Chose This Formula Section -->
+    <section class="formula-section py-5 bg-white position-relative overflow-hidden border-top border-gray-100" style="min-height: 80vh; display: flex; align-items: center;">
+        <div class="container py-4 py-lg-5">
+            <div class="row align-items-center">
+                
+                <!-- Left Content -->
+                <div class="col-12 col-lg-5 mb-5 mb-lg-0 text-start position-relative z-10 ps-lg-4">
+                    <h5 class="text-brandGreen font-body fw-bold mb-3 tracking-[0.15em] text-uppercase" style="font-size: 14px; letter-spacing: 2px;">
+                        .. SUXNIX FORMULA ..
+                    </h5>
+                    <!-- The heading in screenshot is very bold and black and uppercase -->
+                    <h2 class="font-heading fw-bold text-brandText mb-4 text-uppercase" style="font-size: clamp(2.8rem, 5vw, 4.5rem); letter-spacing: -1.5px; line-height: 0.95;">
+                        WHY WE CHOSE THIS<br>FORMULA
+                    </h2>
+                    
+                    <a href="product.html" class="btn bg-brandGreen text-white rounded-pill fw-bold hover-wave-btn mt-3 d-inline-flex align-items-center justify-content-center border-0 hover:shadow-lg transition-transform duration-300 hover:-translate-y-1" style="padding: 13px 40px; font-size: 15px; box-shadow: 0 10px 25px rgba(16, 161, 80, 0.4); text-transform: uppercase;">
+                        <span>Know More</span>
+                    </a>
+                </div>
+
+                <!-- Right Image -->
+                <div class="col-12 col-lg-6 offset-lg-1 position-relative d-flex justify-content-center align-items-center mt-4 mt-lg-0 pe-lg-4">
+                    
+                    <!-- Main Circular Spoons Image Wrapper -->
+                    <div class="position-relative bg-white shadow-lg" style="width: 100%; max-width: 480px; aspect-ratio: 1/1; border: 3px solid #10A150; border-radius: 50%;">
+                        <img src="assets/formula_spoons.png" alt="Suxnix Formula Spoons" class="rounded-circle w-100 h-100 object-fit-cover shadow-inner position-relative z-10" style="padding: 4px; pointer-events: none;">
+                        
+                        <!-- Floating Pill Break Out Element -->
+                        <div class="position-absolute z-20 d-none d-md-block overflow-hidden rounded-pill bg-white shadow-lg" style="right: -70px; bottom: 20%; width: 170px; height: 170px; border: 4px solid #fff; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.25)); pointer-events: none; transform: rotate(-10deg);">
+                            <img src="assets/formula_pill.png" alt="Formula Pill" class="w-100 h-100 object-fit-cover bg-white" style="object-position: center; mix-blend-mode: multiply; transform: scale(1.15);">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section py-5 position-relative" style="background-color: #f8fafc;">
+        <div class="container py-4 py-lg-5">
+            
+            <!-- Section Header SCROLL ANIMATION -->
+            <div class="text-center mb-5 scroll-animate fade-in">
+                <h5 class="text-brandOrange font-body fw-bold mb-3 text-uppercase scroll-animate fade-in-up delay-1" style="font-size: 14px; letter-spacing: 2px;">
+                    .. SUXNIX PLANS ..
+                </h5>
+                <h2 class="font-heading fw-bold text-dark text-uppercase mb-4 scroll-animate fade-in-up delay-2" style="font-size: clamp(2.5rem, 4vw, 3.5rem); letter-spacing: -1px; line-height: 1.1;">
+                    SUPPLEMENT PACKAGES
+                </h2>
+            </div>
+
+            <div class="row g-4 gy-5 justify-content-center mt-3" style="max-width: 1200px; margin: 0 auto;">
+                
+                <!-- Pricing Card 1 SCROLL ANIMATION -->
+                <div class="col-12 col-lg-4 col-md-6 mt-lg-0 scroll-animate fade-in-up">
+                    <div class="pricing-card pricing-card-base bg-white p-4 p-lg-4 rounded text-center position-relative h-100 d-flex flex-column align-items-center" style="border: 1px solid #e9edf5; border-left: 4px solid transparent; transition: all 0.3s ease; border-radius: 8px !important;">
+                        <h5 class="fw-bold mb-1 font-heading text-uppercase text-dark" style="font-size: 1.1rem; letter-spacing: 0.5px;">1 BOTTLE OF</h5>
+                        <h2 class="font-heading fw-bold mb-1 text-dark" style="font-size: 2.2rem; letter-spacing: -1px;">SUXNIX</h2>
+                        <p class="text-dark mb-4 font-heading fw-bold" style="font-size: 0.95rem;">(1 X 250 Veggie Caps Bottle)</p>
+                        
+                        <div class="image-wrapper mb-4 d-flex justify-content-center align-items-center" style="height: 220px;">
+                            <img src="assets/p1.webp" alt="1 Bottle" class="img-fluid h-100 object-fit-contain hover:scale-110 transition-transform duration-500">
+                        </div>
+                        
+                        <div class="d-flex justify-content-center align-items-center mb-1">
+                            <span class="fw-bold font-heading text-dark" style="font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1; letter-spacing: -1.5px;">$69</span>
+                            <span class="text-secondary ms-2 fw-medium font-body text-start" style="font-size: clamp(0.85rem, 2vw, 0.95rem); line-height: 1.2;">Per<br>Bottle</span>
+                        </div>
+                        <p class="text-secondary fw-bold font-body mb-2" style="font-size: clamp(0.95rem, 3vw, 1.1rem); opacity: 0.8;">($69 TOTAL)</p>
+                        <p class="text-brandOrange fw-bold font-heading text-uppercase mb-4" style="font-size: clamp(1.2rem, 3vw, 1.5rem); letter-spacing: 0.5px;">SAVE 14%</p>
+                        <button class="btn btn-pricing bg-brandOrange text-white rounded fw-bold w-100 py-2 mt-auto" style="font-size: 0.95rem;">BUY NOW<br><small style="font-weight: 500; font-size: 0.7rem;">365 DAY FULL MONEY BACK GUARANTEED</small></button>
+                    </div>
+                </div>
+
+                <!-- Pricing Card 2 (Most Popular) SCROLL ANIMATION -->
+                <div class="col-12 col-lg-4 col-md-6 mt-lg-0 mt-4 mt-md-0 scroll-animate fade-in-up delay-1">
+                    <div class="pricing-card pricing-card-middle bg-white p-4 p-lg-4 rounded text-center position-relative h-100 d-flex flex-column align-items-center" style="border: 1px solid #e9edf5; border-left: 4px solid #F59A3D; transition: all 0.3s ease; border-radius: 8px !important;">
+                        
+                        <!-- Most Popular Badge -->
+                        <div class="position-absolute w-100 px-3" style="top: -20px; left: 0;">
+                            <div class="text-white fw-bold font-heading text-uppercase d-flex align-items-center justify-content-center" style="background-color: #88929c; height: 40px; border-radius: 4px; font-size: 1rem; letter-spacing: 1px;">
+                                <i class="fa-solid fa-star fs-6 me-2" style="font-size: 0.8rem !important; margin-top: -2px;"></i> MOST POPULAR <i class="fa-solid fa-star fs-6 ms-2" style="font-size: 0.8rem !important; margin-top: -2px;"></i>
+                            </div>
+                        </div>
+
+                        <h5 class="fw-bold mb-1 mt-3 font-heading text-uppercase text-dark" style="font-size: 1.1rem; letter-spacing: 0.5px;">1 BOTTLE OF</h5>
+                        <h2 class="font-heading fw-bold mb-1 text-dark" style="font-size: 2.2rem; letter-spacing: -1px;">SUXNIX</h2>
+                        <p class="text-dark mb-4 font-heading fw-bold" style="font-size: 0.95rem;">(1 X 250 Veggie Caps Bottle)</p>
+                        
+                        <div class="image-wrapper mb-4 d-flex justify-content-center align-items-center" style="height: 220px;">
+                            <img src="assets/bottles.webp" alt="3 Bottles" class="img-fluid h-100 object-fit-contain hover:scale-110 transition-transform duration-500">
+                        </div>
+                        
+                        <div class="d-flex justify-content-center align-items-center mb-1">
+                            <span class="fw-bold font-heading text-dark" style="font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1; letter-spacing: -1.5px;">$69</span>
+                            <span class="text-secondary ms-2 fw-medium font-body text-start" style="font-size: clamp(0.85rem, 2vw, 0.95rem); line-height: 1.2;">Per<br>Bottle</span>
+                        </div>
+                        <p class="text-secondary fw-bold font-body mb-2" style="font-size: clamp(0.95rem, 3vw, 1.1rem); opacity: 0.8;">($69 TOTAL)</p>
+                        <p class="text-brandOrange fw-bold font-heading text-uppercase mb-4" style="font-size: clamp(1.2rem, 3vw, 1.5rem); letter-spacing: 0.5px;">SAVE 14%</p>
+                        <button class="btn btn-pricing-outline text-brandOrange rounded fw-bold w-100 py-2 mt-auto" style="font-size: 0.95rem; border: 2px solid #F59A3D;">BUY NOW<br><small style="font-weight: 500; font-size: 0.7rem;">365 DAY FULL MONEY BACK GUARANTEED</small></button>
+                    </div>
+                </div>
+
+                <!-- Pricing Card 3 (Best Value) SCROLL ANIMATION -->
+                <div class="col-12 col-lg-4 col-md-6 mt-lg-0 mt-4 scroll-animate fade-in-up delay-2">
+                    <div class="pricing-card pricing-card-featured bg-white p-4 p-lg-4 rounded text-center position-relative h-100 d-flex flex-column align-items-center" style="border: 2px solid #F59A3D; border-left: 4px solid #F59A3D; transition: all 0.3s ease; border-radius: 8px !important;">
+                        
+                        <!-- Best Value Badge -->
+                        <div class="position-absolute w-100 px-3" style="top: -20px; left: 0;">
+                            <div class="text-white fw-bold font-heading text-uppercase d-flex align-items-center justify-content-center" style="background-color: #F59A3D; height: 40px; border-radius: 4px; font-size: 1rem; letter-spacing: 1px;">
+                                <i class="fa-solid fa-check fs-6 me-2" style="font-size: 1rem !important; margin-top: -2px;"></i> BEST VALUE
+                            </div>
+                        </div>
+
+                        <h5 class="fw-bold mb-1 mt-3 font-heading text-uppercase text-dark" style="font-size: 1.1rem; letter-spacing: 0.5px;">1 BOTTLE OF</h5>
+                        <h2 class="font-heading fw-bold mb-1 text-dark" style="font-size: 2.2rem; letter-spacing: -1px;">SUXNIX</h2>
+                        <p class="text-dark mb-4 font-heading fw-bold" style="font-size: 0.95rem;">(1 X 250 Veggie Caps Bottle)</p>
+                        
+                        <div class="image-wrapper mb-4 w-100 position-relative d-flex justify-content-center align-items-center" style="height: 220px;">
+                            <img src="assets/bottles.webp" alt="6 Bottles Front" class="img-fluid position-absolute hover:scale-110 transition-transform duration-500" style="height: 95%; z-index: 2; top: 10px;">
+                            <img src="assets/bottles.webp" alt="6 Bottles Back" class="img-fluid position-absolute hover:scale-110 transition-transform duration-500" style="height: 85%; z-index: 1; top: -5px; opacity: 0.7; transform: scaleX(1.1);">
+                        </div>
+                        
+                        <div class="d-flex justify-content-center align-items-center mb-1">
+                            <span class="fw-bold font-heading text-brandOrange" style="font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1; letter-spacing: -1.5px;">$69</span>
+                            <span class="text-brandOrange ms-2 fw-medium font-body text-start" style="font-size: clamp(0.85rem, 2vw, 0.95rem); line-height: 1.2;">Per<br>Bottle</span>
+                        </div>
+                        <p class="text-secondary fw-bold font-body mb-2" style="font-size: clamp(0.95rem, 3vw, 1.1rem); opacity: 0.8;">($69 TOTAL)</p>
+                        <p class="text-brandOrange fw-bold font-heading text-uppercase mb-4" style="font-size: clamp(1.2rem, 3vw, 1.5rem); letter-spacing: 0.5px;">SAVE 14%</p>
+                        <button class="btn btn-pricing bg-brandOrange text-white rounded fw-bold w-100 py-2 mt-auto" style="font-size: 0.95rem;">BUY NOW<br><small style="font-weight: 500; font-size: 0.7rem;">365 DAY FULL MONEY BACK GUARANTEED</small></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="testimonial-section position-relative py-5" style="background-color: #0f1013; background-image: url('assets/testimonial_bg.png'); background-size: cover; background-position: center; min-height: 600px; color: white;">
+        
+        <!-- Dark overlay to ensure text readability against the image -->
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-black z-0" style="opacity: 0.65;"></div>
+
+        <div class="container position-relative z-10 py-5 my-md-4">
+            
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+                <div class="row justify-content-between align-items-center mt-4 position-relative">
+                    
+                    <!-- Left Arrow -->
+                    <div class="col-auto d-none d-md-flex align-items-center ms-md-4 z-20 position-absolute start-0 top-50 translate-middle-y">
+                        <button class="btn rounded-circle d-flex justify-content-center align-items-center border-0 text-white transition-all duration-300 hover:-translate-x-1 hover:shadow-lg" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev" style="width: 55px; height: 55px; background-color: rgba(16, 161, 80, 0.5); backdrop-filter: blur(5px);">
+                            <i class="fa-solid fa-arrow-left fs-5"></i>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                    </div>
+
+                    <!-- Testimonial Content -->
+                    <div class="col-12 col-md-10 offset-md-1 text-center px-4">
+                        <div class="carousel-inner">
+                        
+                            <!-- Review 1 -->
+                            <div class="carousel-item active">
+                                <!-- Stars -->
+                                <div class="d-flex justify-content-center gap-1 mb-4 text-brandOrange" style="font-size: 1.25rem;">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+
+                                <!-- Quote -->
+                                <h3 class="font-heading fw-bold fst-italic mb-5 mx-auto text-white" style="font-size: clamp(1.2rem, 2.5vw, 1.65rem); line-height: 1.5; letter-spacing: 0.5px; max-width: 850px; text-shadow: 0 4px 15px rgba(0,0,0,0.6);">
+                                    Becoming more involved in administration within the (MidMichigan) health system over the years, I had been researching options for further education that would assist in this transition and fit my busy schedule
+                                </h3>
+
+                                <!-- User Info -->
+                                <div class="d-flex flex-column align-items-center mt-2">
+                                    <div class="rounded-circle overflow-hidden mb-3 border border-3 shadow-lg bg-white" style="width: 85px; height: 85px; border-color: rgba(255,255,255,0.2) !important;">
+                                        <img src="assets/janeta_profile.png" alt="Janeta Cooper" class="w-100 h-100 object-fit-cover">
+                                    </div>
+                                    <h4 class="font-heading fw-bold m-0 text-white text-uppercase" style="font-size: 1.2rem; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,0.6);">JANETA COOPER</h4>
+                                </div>
+                            </div>
+
+                            <!-- Review 2 -->
+                            <div class="carousel-item">
+                                <!-- Stars -->
+                                <div class="d-flex justify-content-center gap-1 mb-4 text-brandOrange" style="font-size: 1.25rem;">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star-half-stroke"></i>
+                                </div>
+
+                                <!-- Quote -->
+                                <h3 class="font-heading fw-bold fst-italic mb-5 mx-auto text-white" style="font-size: clamp(1.2rem, 2.5vw, 1.65rem); line-height: 1.5; letter-spacing: 0.5px; max-width: 850px; text-shadow: 0 4px 15px rgba(0,0,0,0.6);">
+                                    I was skeptical at first, but incorporating Suxnix into my daily routine has drastically improved my performance. It seamlessly fits into my schedule and gives me the boost I need for intense heavy lifting.
+                                </h3>
+
+                                <!-- User Info -->
+                                <div class="d-flex flex-column align-items-center mt-2">
+                                    <div class="rounded-circle overflow-hidden mb-3 border border-3 shadow-lg bg-white" style="width: 85px; height: 85px; border-color: rgba(255,255,255,0.2) !important;">
+                                        <img src="assets/michael_profile.png" alt="Michael Davis" class="w-100 h-100 object-fit-cover">
+                                    </div>
+                                    <h4 class="font-heading fw-bold m-0 text-white text-uppercase" style="font-size: 1.2rem; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,0.6);">MICHAEL DAVIS</h4>
+                                </div>
+                            </div>
+
+                            <!-- Review 3 -->
+                            <div class="carousel-item">
+                                <!-- Stars -->
+                                <div class="d-flex justify-content-center gap-1 mb-4 text-brandOrange" style="font-size: 1.25rem;">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+
+                                <!-- Quote -->
+                                <h3 class="font-heading fw-bold fst-italic mb-5 mx-auto text-white" style="font-size: clamp(1.2rem, 2.5vw, 1.65rem); line-height: 1.5; letter-spacing: 0.5px; max-width: 850px; text-shadow: 0 4px 15px rgba(0,0,0,0.6);">
+                                    The noticeable shift in my overall energy and recovery after using this supplement plan has been phenomenal. Every training session feels maximized without the dreaded crash afterwards.
+                                </h3>
+
+                                <!-- User Info -->
+                                <div class="d-flex flex-column align-items-center mt-2">
+                                    <div class="rounded-circle overflow-hidden d-flex justify-content-center align-items-center mb-3 border border-3 shadow-lg" style="width: 85px; height: 85px; background-color: #64748b; border-color: rgba(255,255,255,0.2) !important;">
+                                        <h3 class="font-heading fw-bold text-white m-0" style="font-size: 2rem;">A</h3>
+                                    </div>
+                                    <h4 class="font-heading fw-bold m-0 text-white text-uppercase" style="font-size: 1.2rem; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,0.6);">ALICE JOHNS</h4>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <!-- Right Arrow -->
+                    <div class="col-auto d-none d-md-flex align-items-center me-md-4 z-20 position-absolute end-0 top-50 translate-middle-y">
+                        <button class="btn rounded-circle d-flex justify-content-center align-items-center border-0 text-white transition-all duration-300 hover:translate-x-1 hover:shadow-lg" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next" style="width: 55px; height: 55px; background-color: rgba(16, 161, 80, 0.5); backdrop-filter: blur(5px);">
+                            <i class="fa-solid fa-arrow-right fs-5"></i>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    
+                </div>
+
+                <!-- Custom layout wrapper for indicators to mimic design spacing -->
+                <div class="w-100 d-flex justify-content-center mt-5 pt-3">
+                    <div class="carousel-indicators position-relative m-0" style="gap: 8px;">
+                        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active rounded-pill bg-white transition-all duration-300 border-0 m-0" aria-current="true" aria-label="Slide 1" style="width: 24px; height: 8px; opacity: 1;"></button>
+                        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" aria-label="Slide 2" class="rounded-circle bg-white transition-all duration-300 border-0 m-0 hover:opacity-100" style="width: 8px; height: 8px; opacity: 0.5;"></button>
+                        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" aria-label="Slide 3" class="rounded-circle bg-white transition-all duration-300 border-0 m-0 hover:opacity-100" style="width: 8px; height: 8px; opacity: 0.5;"></button>
+                    </div>
+                </div>
+                
+                <!-- Script to update indicator styles dynamically -->
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        var testimonialCarousel = document.getElementById('testimonialCarousel');
+                        testimonialCarousel.addEventListener('slide.bs.carousel', function (e) {
+                            var indicators = testimonialCarousel.querySelectorAll('.carousel-indicators button');
+                            indicators.forEach(function(btn, index) {
+                                if (index === e.to) {
+                                    btn.style.width = '24px';
+                                    btn.style.opacity = '1';
+                                    btn.classList.remove('rounded-circle');
+                                    btn.classList.add('rounded-pill');
+                                } else {
+                                    btn.style.width = '8px';
+                                    btn.style.opacity = '0.5';
+                                    btn.classList.remove('rounded-pill');
+                                    btn.classList.add('rounded-circle');
+                                }
+                            });
+                        });
+                    });
+                </script>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- News & FAQ Section -->
+    <section class="news-faq-section py-5 bg-white border-top">
+        <div class="container py-4 py-lg-5">
+            <div class="row g-5 position-relative">
+                
+                <!-- Left Column: News -->
+                <div class="col-12 col-lg-6">
+                    <div class="pe-lg-4">
+                        <h5 class="text-brandOrange font-body fw-bold mb-3 text-uppercase" style="font-size: 13px; letter-spacing: 2.5px;">
+                            .. SUXNIX NEWS ..
+                        </h5>
+                        <h2 class="font-heading fw-bold text-dark text-uppercase mb-5" style="font-size: clamp(2.2rem, 4vw, 3rem); letter-spacing: -1px; line-height: 1.1;">
+                            LATEST NEWS
+                        </h2>
+
+                        <!-- News Items -->
+                        <div class="d-flex flex-column gap-5">
+                            
+                            <!-- News 1 -->
+                            <div class="news-item d-flex flex-column flex-sm-row gap-4 align-items-start align-items-sm-center group cursor-pointer scroll-animate fade-in-left">
+                                <div class="news-img-wrapper flex-shrink-0 rounded-3 overflow-hidden shadow-sm" style="width: 160px; height: 160px;">
+                                    <img src="assets/news_1.png" alt="News 1" class="w-100 h-100 object-fit-cover transition-transform duration-500 group-hover:scale-110">
+                                </div>
+                                <div class="news-content">
+                                    <div class="d-flex align-items-center gap-3 mb-2 font-body" style="font-size: 0.85rem; color: #64748b;">
+                                        <span class="text-dark fw-bold text-uppercase">business</span>
+                                        <span class="d-flex align-items-center gap-1"><i class="fa-regular fa-clock"></i> January 16, 2025</span>
+                                    </div>
+                                    <h4 class="font-heading fw-bold text-dark mb-3 text-uppercase hover:text-brandGreen transition-colors duration-300" style="font-size: 1.25rem; line-height: 1.3; letter-spacing: 0.5px;">
+                                        LABORIS NISI UT ALIQUIP EX EA COMMOD...
+                                    </h4>
+                                    <div class="d-flex align-items-center gap-4 font-body" style="font-size: 0.8rem; color: #64748b;">
+                                        <span>Posted by - <span class="text-brandOrange fw-bold">Web Developer</span></span>
+                                        <span class="d-flex align-items-center gap-1"><i class="fa-regular fa-envelope"></i> 0</span>
+                                        <span class="d-flex align-items-center gap-1"><i class="fa-regular fa-eye"></i> k</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- News 2 -->
+                            <div class="news-item d-flex flex-column flex-sm-row gap-4 align-items-start align-items-sm-center group cursor-pointer scroll-animate fade-in-left delay-1">
+                                <div class="news-img-wrapper flex-shrink-0 rounded-3 overflow-hidden shadow-sm" style="width: 160px; height: 160px;">
+                                    <img src="assets/news_2.png" alt="News 2" class="w-100 h-100 object-fit-cover transition-transform duration-500 group-hover:scale-110">
+                                </div>
+                                <div class="news-content">
+                                    <div class="d-flex align-items-center gap-3 mb-2 font-body" style="font-size: 0.85rem; color: #64748b;">
+                                        <span class="text-dark fw-bold text-uppercase">business</span>
+                                        <span class="d-flex align-items-center gap-1"><i class="fa-regular fa-clock"></i> January 16, 2025</span>
+                                    </div>
+                                    <h4 class="font-heading fw-bold text-dark mb-3 text-uppercase hover:text-brandGreen transition-colors duration-300" style="font-size: 1.25rem; line-height: 1.3; letter-spacing: 0.5px;">
+                                        ADIPISICING ELIT SED DO EIUSMOD TEMP...
+                                    </h4>
+                                    <div class="d-flex align-items-center gap-4 font-body" style="font-size: 0.8rem; color: #64748b;">
+                                        <span>Posted by - <span class="text-brandOrange fw-bold">Web Developer</span></span>
+                                        <span class="d-flex align-items-center gap-1"><i class="fa-regular fa-envelope"></i> 0</span>
+                                        <span class="d-flex align-items-center gap-1"><i class="fa-regular fa-eye"></i> k</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- News 3 -->
+                            <div class="news-item d-flex flex-column flex-sm-row gap-4 align-items-start align-items-sm-center group cursor-pointer scroll-animate fade-in-left delay-2">
+                                <div class="news-img-wrapper flex-shrink-0 rounded-3 overflow-hidden shadow-sm" style="width: 160px; height: 160px;">
+                                    <img src="assets/news_3.png" alt="News 3" class="w-100 h-100 object-fit-cover transition-transform duration-500 group-hover:scale-110">
+                                </div>
+                                <div class="news-content">
+                                    <div class="d-flex align-items-center gap-3 mb-2 font-body" style="font-size: 0.85rem; color: #64748b;">
+                                        <span class="text-dark fw-bold text-uppercase">desgin</span>
+                                        <span class="d-flex align-items-center gap-1"><i class="fa-regular fa-clock"></i> January 16, 2025</span>
+                                    </div>
+                                    <h4 class="font-heading fw-bold text-dark mb-3 text-uppercase hover:text-brandGreen transition-colors duration-300" style="font-size: 1.25rem; line-height: 1.3; letter-spacing: 0.5px;">
+                                        LOREM IPSUM DOLOR SIT AMET CONSECTE...
+                                    </h4>
+                                    <div class="d-flex align-items-center gap-4 font-body" style="font-size: 0.8rem; color: #64748b;">
+                                        <span>Posted by - <span class="text-brandOrange fw-bold">Web Developer</span></span>
+                                        <span class="d-flex align-items-center gap-1"><i class="fa-regular fa-envelope"></i> 0</span>
+                                        <span class="d-flex align-items-center gap-1"><i class="fa-regular fa-eye"></i> k</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column Divider (Desktop Only) -->
+                <div class="d-none d-lg-block position-absolute" style="top: 10%; bottom: 10%; left: 50%; width: 1px; background-color: #f1f5f9; transform: translateX(-50%); opacity: 0.8;"></div>
+
+                <!-- Right Column: FAQs -->
+                <div class="col-12 col-lg-6">
+                    <div class="ps-lg-5">
+                        <h5 class="text-brandOrange font-body fw-bold mb-2 mb-md-3 text-uppercase" style="font-size: clamp(12px, 1.5vw, 13px); letter-spacing: 2.5px;">
+                            .. COMMON QUESTIONS ..
+                        </h5>
+                        <h2 class="font-heading fw-bold text-dark text-uppercase mb-4 mb-md-5" style="font-size: clamp(1.5rem, 3.5vw, 3rem); letter-spacing: -1px; line-height: 1.1;">
+                            FREQUENTLY ASKED<br>QUESTIONS
+                        </h2>
+
+                        <!-- FAQ Accordion -->
+                        <div class="accordion accordion-flush" id="faqAccordion">
+                            
+                            <!-- FAQ 1 -->
+                            <div class="accordion-item border-0 border-bottom py-3 bg-transparent">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button bg-transparent shadow-none px-0 d-flex align-items-center gap-3 font-heading fw-bold text-dark text-uppercase transition-all" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne" style="font-size: 1.1rem; letter-spacing: 0.5px;">
+                                        <span class="text-brandOrange">01.</span> SUXNIX INGREDIENTS PROVIDES A SEARCHABLE ?
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body font-body text-secondary" style="font-size: 0.95rem; line-height: 1.7;">
+                                        There are many variations of passages of lorem ipsum that available but the majority have alteration in some form by injected humour. There are many variations of passages.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ 2 -->
+                            <div class="accordion-item border-0 border-bottom py-3 bg-transparent">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed bg-transparent shadow-none px-0 d-flex align-items-center gap-3 font-heading fw-bold text-dark text-uppercase transition-all" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo" style="font-size: 1.1rem; letter-spacing: 0.5px;">
+                                        <span class="text-brandOrange">02.</span> HOW TO EDIT SUXNIX THEMES ?
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body font-body text-secondary" style="font-size: 0.95rem; line-height: 1.7;">
+                                        There are many variations of passages of lorem ipsum that available but the majority have alteration in some form by injected humour.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ 3 -->
+                            <div class="accordion-item border-0 border-bottom py-3 bg-transparent">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed bg-transparent shadow-none px-0 d-flex align-items-center gap-3 font-heading fw-bold text-dark text-uppercase transition-all" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree" style="font-size: 1.1rem; letter-spacing: 0.5px;">
+                                        <span class="text-brandOrange">03.</span> SUXNIX APP IS A POWERFUL APPLICATION ?
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body font-body text-secondary" style="font-size: 0.95rem; line-height: 1.7;">
+                                        There are many variations of passages of lorem ipsum that available but the majority have alteration in some form by injected humour.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ 4 -->
+                            <div class="accordion-item border-0 py-3 bg-transparent">
+                                <h2 class="accordion-header" id="headingFour">
+                                    <button class="accordion-button collapsed bg-transparent shadow-none px-0 d-flex align-items-center gap-3 font-heading fw-bold text-dark text-uppercase transition-all" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour" style="font-size: 1.1rem; letter-spacing: 0.5px;">
+                                        <span class="text-brandOrange">04.</span> LATEST VERSION THOROUGH SUXNIX POWERFUL ?
+                                    </button>
+                                </h2>
+                                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body font-body text-secondary" style="font-size: 0.95rem; line-height: 1.7;">
+                                        There are many variations of passages of lorem ipsum that available but the majority have alteration in some form by injected humour.
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+        <!-- Instagram Gallery Section -->
+    <section class="instagram-gallery-section bg-dark text-white py-5">
+        <div class="container py-4">
+            <div class="text-center mb-4">
+                <h5 class="text-brandOrange font-body fw-bold mb-2" style="letter-spacing: 2px; font-size: 0.85rem;">CONNECT</h5>
+                <h2 class="font-heading fw-bold" style="font-size: clamp(1.75rem, 4vw, 2.5rem);">Our Instagram Feed</h2>
+                <p class="text-secondary mx-auto" style="max-width: 650px; line-height: 1.6; opacity: .95;">Explore real customer transformations and behind-the-scenes moments from the Suxnix community.</p>
+            </div>
+
+            <div class="instagram-grid d-grid gap-3" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+
+                <article class="instagram-card rounded-4 overflow-hidden image-swap scroll-animate fade-in-up" style="min-height: 260px;">
+                    <img src="assets/news_1.png" alt="Customer training image 1" class="img-base">
+                    <img src="assets/news_1.png" alt="Customer training image 1 hover" class="img-hover">
+                    <div class="instagram-overlay">
+                        <div>
+                            <i class="fab fa-instagram"></i>
+                            <h5 class="mb-1">Follow @suxnix</h5>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="instagram-card rounded-4 overflow-hidden image-swap scroll-animate fade-in-up delay-1" style="min-height: 260px;">
+                    <img src="assets/news_2.png" alt="Customer training image 2" class="img-base">
+                    <img src="assets/news_2.png" alt="Customer training image 2 hover" class="img-hover">
+                    <div class="instagram-overlay">
+                        <div>
+                            <i class="fab fa-instagram"></i>
+                            <h5 class="mb-1">Follow @suxnix</h5>
+                        </div>
+                    </div>
+                </article>
+
+                     <article class="instagram-card rounded-4 overflow-hidden image-swap scroll-animate fade-in-up delay-2" style="min-height: 260px;">
+                    <img src="assets/instagram_post03_8902567f-4641-4a0d-8a5d-d9ab44870ead.avif" alt="Customer training image 3" class="img-base">
+                    <img src="assets/instagram_post03_8902567f-4641-4a0d-8a5d-d9ab44870ead.avif" alt="Customer training image 3 hover" class="img-hover">
+                    <div class="instagram-overlay">
+                        <div>
+                            <i class="fab fa-instagram"></i>
+                            <h5 class="mb-1">Follow @suxnix</h5>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="instagram-card rounded-4 overflow-hidden image-swap scroll-animate fade-in-up delay-3" style="min-height: 260px;">
+                    <img src="assets/testimonial_bg.png" alt="Customer training image 4" class="img-base">
+                    <img src="assets/testimonial_bg.png" alt="Customer training image 4 hover" class="img-hover">
+                    <div class="instagram-overlay">
+                        <div>
+                            <i class="fab fa-instagram"></i>
+                            <h5 class="mb-1">Follow @suxnix</h5>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="instagram-card rounded-4 overflow-hidden image-swap scroll-animate fade-in-up delay-4" style="min-height: 260px;">
+                    <img src="assets/insta post.avif" alt="Customer training image 5" class="img-base">
+                    <img src="assets/insta post.avif" alt="Customer training image 5 hover" class="img-hover">
+                    <div class="instagram-overlay">
+                        <div>
+                            <i class="fab fa-instagram"></i>
+                            <h5 class="mb-1">Follow @suxnix</h5>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer-section position-relative" style="background: linear-gradient(135deg, #0f1013 0%, #1a1d22 100%); color: #a1a1aa; overflow: hidden;">
+        <!-- Blurred Leaves -->
+        <img src="assets/leaf.png" alt="Leaf Decoration" class="position-absolute z-0 d-none d-lg-block" style="width: 320px; left: -140px; top: 20%; filter: blur(5px); opacity: 0.3; pointer-events: none;">
+        <img src="assets/leaf.png" alt="Leaf Decoration" class="position-absolute z-0 d-none d-lg-block" style="width: 250px; right: -100px; bottom: -20px; transform: rotate(-90deg); filter: blur(4px); opacity: 0.3; pointer-events: none;">
+        
+        <!-- Main Footer Content -->
+        <div class="container position-relative z-10 py-4">
+            <div class="row align-items-center g-4">
+                
+                <!-- Column 1: Logo -->
+                <div class="col-6 col-md-auto">
+                    <a href="index.html" class="d-flex align-items-center text-decoration-none footer-logo-link">
+                        <div class="rounded-circle d-flex justify-content-center align-items-center bg-brandGreen shadow-sm"
+                            style="width: 40px; height: 40px; color: #0f1013; transition: all 0.3s ease;">
+                            <i class="fa-solid fa-hand-fist" style="font-size: 1.2rem;"></i>
+                        </div>
+                        <div class="ms-2 lh-1 d-flex flex-column align-items-start">
+                            <span class="fw-bold text-white font-heading m-0 p-0"
+                                style="font-size: 1.1rem; letter-spacing: -0.5px; line-height: 1; transition: all 0.3s ease;">Suxnix<span
+                                    style="color: #10A150;">.</span></span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Columns 2 & 3: Quick Links & Support (side by side) -->
+                <div class="col-12 col-md-auto d-flex gap-5">
+                    <!-- Quick Links -->
+                    <div>
+                        <h6 class="text-white font-heading fw-bold mb-2 text-uppercase" style="letter-spacing: 0.8px; font-size: 0.8rem; color: #10A150; transition: all 0.3s ease;">Quick Links</h6>
+                        <ul class="list-unstyled d-flex flex-column gap-1 font-body m-0" style="font-size: 0.95rem;">
+                            <li><a href="index.html" class="footer-text-link text-decoration-none">Home</a></li>
+                            <li><a href="product.html" class="footer-text-link text-decoration-none">Products</a></li>
+                            <li><a href="#" class="footer-text-link text-decoration-none">About Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Support -->
+                    <div>
+                        <h6 class="text-white font-heading fw-bold mb-2 text-uppercase" style="letter-spacing: 0.8px; font-size: 0.8rem; color: #10A150; transition: all 0.3s ease;">Support</h6>
+                        <ul class="list-unstyled d-flex flex-column gap-1 font-body m-0" style="font-size: 0.95rem;">
+                            <li><a href="#" class="footer-text-link text-decoration-none">Help Center</a></li>
+                            <li><a href="#" class="footer-text-link text-decoration-none">Blog</a></li>
+                            <li><a href="#" class="footer-text-link text-decoration-none">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Column 4: Contact Info -->
+                <div class="col-12 col-md-auto ms-md-auto">
+                    <h6 class="text-white font-heading fw-bold mb-2 text-uppercase" style="letter-spacing: 0.8px; font-size: 0.8rem; color: #10A150; transition: all 0.3s ease;">Contact</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-1 font-body m-0" style="font-size: 0.95rem;">
+                        <li class="d-flex align-items-center gap-2 footer-contact-item">
+                            <i class="fa-solid fa-phone text-brandGreen" style="font-size: 0.85rem; min-width: 16px; transition: all 0.3s ease;"></i>
+                            <a href="tel:+13165550116" class="footer-text-link text-decoration-none">+1 (316) 555-0116</a>
+                        </li>
+                        <li class="d-flex align-items-center gap-2 footer-contact-item">
+                            <i class="fa-solid fa-envelope text-brandGreen" style="font-size: 0.85rem; min-width: 16px; transition: all 0.3s ease;"></i>
+                            <a href="mailto:Suxnix@example.com" class="footer-text-link text-decoration-none">Suxnix@example.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social Icons -->
+                <div class="col-6 col-md-auto d-flex gap-2 order-md-last ms-md-auto justify-content-end">
+                    <a href="#" class="social-link text-decoration-none d-flex align-items-center justify-content-center rounded-circle bg-zinc-800 hover:bg-brandGreen transition-all" aria-label="Facebook" title="Follow us on Facebook" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link text-decoration-none d-flex align-items-center justify-content-center rounded-circle bg-zinc-800 hover:bg-brandGreen transition-all" aria-label="Twitter" title="Follow us on Twitter" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link text-decoration-none d-flex align-items-center justify-content-center rounded-circle bg-zinc-800 hover:bg-brandGreen transition-all" aria-label="Instagram" title="Follow us on Instagram" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link text-decoration-none d-flex align-items-center justify-content-center rounded-circle bg-zinc-800 hover:bg-brandGreen transition-all" aria-label="LinkedIn" title="Connect on LinkedIn" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer Divider -->
+            <hr class="my-3" style="border-color: rgba(255,255,255,0.1) !important;">
+
+            <!-- Footer Bottom Bar -->
+            <div class="row align-items-center justify-content-between g-3">
+                <!-- Copyright -->
+                <div class="col-12 col-md-auto">
+                    <p class="m-0 font-body text-zinc-400 text-center text-md-start" style="font-size: 0.9rem;">
+                        Copyright © 2025 <span class="text-white fw-bold">Suxnix</span>. All Rights Reserved.
+                    </p>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="col-12 col-md-auto d-flex align-items-center justify-content-center gap-2 flex-wrap">
+                    <span class="text-zinc-400" style="font-size: 0.85rem;">We Accept:</span>
+                    <div class="payment-methods d-flex gap-2">
+                        <div class="payment-icon" title="PayPal" style="width: 32px; height: 32px; font-size: 0.9rem;"><i class="fa-brands fa-cc-paypal"></i></div>
+                        <div class="payment-icon" title="Visa" style="width: 32px; height: 32px; font-size: 0.9rem;"><i class="fa-brands fa-cc-visa"></i></div>
+                        <div class="payment-icon" title="Mastercard" style="width: 32px; height: 32px; font-size: 0.9rem;"><i class="fa-brands fa-cc-mastercard"></i></div>
+                        <div class="payment-icon" title="American Express" style="width: 32px; height: 32px; font-size: 0.9rem;"><i class="fa-brands fa-cc-amex"></i></div>
+                        <div class="payment-icon" title="Discover" style="width: 32px; height: 32px; font-size: 0.9rem;"><i class="fa-brands fa-cc-discover"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll up / Action button placed bottom right (Mimics Image 3 layout) -->
+    <a href="#"
+        class="scroll-to-top position-fixed rounded-circle bg-brandGreen text-white d-flex justify-content-center align-items-center hover:bg-green-700 transition shadow-lg z-[99]"
+        aria-label="Scroll Top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </a>
+
+    <!-- Responsive Instagram hover/click activation script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.instagram-gallery-section .instagram-card').forEach(function(card) {
+                card.addEventListener('click', function () {
+                    card.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        // Intersection Observer for scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        // Get delay from class (delay-1 = 100ms, delay-2 = 200ms, etc.)
+                        const delayClass = Array.from(entry.target.classList).find(cls => cls.startsWith('delay-'));
+                        const delay = delayClass ? parseInt(delayClass.split('-')[1]) * 100 : 0;
+
+                        // Trigger animation with delay
+                        setTimeout(() => {
+                            entry.target.style.animationPlayState = 'running';
+                            entry.target.style.opacity = '1'; // Ensure opacity is set
+                        }, delay);
+
+                        // Stop observing after animation triggers to prevent re-triggering
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all scroll-animate elements
+            const scrollElements = document.querySelectorAll('.scroll-animate');
+            scrollElements.forEach(element => {
+                observer.observe(element);
+            });
+
+            // Trigger animations for elements already in viewport on page load
+            setTimeout(() => {
+                scrollElements.forEach(element => {
+                    const rect = element.getBoundingClientRect();
+                    const isInViewport = rect.top <= window.innerHeight && rect.bottom >= 0;
+                    if (isInViewport) {
+                        const delayClass = Array.from(element.classList).find(cls => cls.startsWith('delay-'));
+                        const delay = delayClass ? parseInt(delayClass.split('-')[1]) * 100 : 0;
+                        setTimeout(() => {
+                            element.style.animationPlayState = 'running';
+                            element.style.opacity = '1';
+                        }, delay);
+                        observer.unobserve(element);
+                    }
+                });
+            }, 100);
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Scroll progress indicator
+            const updateScrollProgress = function() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = Math.min((scrollTop / docHeight) * 100, 100);
+
+                // Update progress bar if exists
+                const progressBar = document.querySelector('.scroll-progress-bar');
+                if (progressBar) {
+                    progressBar.style.transform = `scaleX(${scrollPercent / 100})`;
+                }
+            };
+
+            window.addEventListener('scroll', updateScrollProgress);
+            updateScrollProgress(); // Initial call
+
+            // Enhanced scroll animations with direction awareness
+            const directionalObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    const element = entry.target;
+                    if (entry.isIntersecting) {
+                        // Add visible class for additional styling
+                        element.classList.add('animate-visible');
+
+                        // Handle parallax elements
+                        if (element.hasAttribute('data-parallax')) {
+                            element.style.transform = 'translateY(0)';
+                        }
+                    } else {
+                        // Optional: reset animation when element leaves viewport
+                        if (element.classList.contains('scroll-reset')) {
+                            element.style.animationPlayState = 'paused';
+                            element.style.opacity = '0';
+                            element.classList.remove('animate-visible');
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '50px 0px -50px 0px'
+            });
+
+            // Observe elements that need directional awareness
+            document.querySelectorAll('.scroll-animate').forEach(element => {
+                directionalObserver.observe(element);
+            });
+
+            // Animate stats when they become visible
+            const statsObserver = new IntersectionObserver(function(entries, observerStats) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const statItem = entry.target;
+                        if (!statItem.classList.contains('stats-started')) {
+                            statItem.classList.add('stats-started');
+                            const counter = statItem.querySelector('.stat-counter');
+                            const progressCircle = statItem.querySelector('.stat-circle-path');
+                            const target = parseInt(counter?.getAttribute('data-target') || '0', 10);
+                            const circumference = 2 * Math.PI * 36;
+
+                            if (progressCircle && target > 0) {
+                                const offset = circumference * (1 - target / 100);
+                                progressCircle.style.strokeDashoffset = offset;
+                            }
+
+                            if (counter) {
+                                let start = 0;
+                                const duration = 1500;
+                                const startTime = performance.now();
+                                (function update(now) {
+                                    const elapsed = now - startTime;
+                                    const progress = Math.min(elapsed / duration, 1);
+                                    counter.textContent = Math.round(progress * target) + '%';
+                                    if (progress < 1) {
+                                        requestAnimationFrame(update);
+                                    }
+                                })(startTime);
+                            }
+                        }
+                        observerStats.unobserve(statItem);
+                    }
+                });
+            }, {
+                threshold: 0.35
+            });
+
+            document.querySelectorAll('.stat-item').forEach(item => statsObserver.observe(item));
+        });
+
+        // Parallax scroll effect with performance optimization
+        function initParallax() {
+            const parallaxElements = document.querySelectorAll('[data-parallax]');
+            let ticking = false;
+
+            function updateParallax() {
+                parallaxElements.forEach(element => {
+                    const scrollPosition = window.scrollY;
+                    const speed = parseFloat(element.getAttribute('data-parallax')) || 0.5;
+                    const yPos = -(scrollPosition * speed);
+                    element.style.transform = `translateY(${yPos}px)`;
+                });
+                ticking = false;
+            }
+
+            function requestTick() {
+                if (!ticking) {
+                    requestAnimationFrame(updateParallax);
+                    ticking = true;
+                }
+            }
+
+            if (parallaxElements.length > 0) {
+                window.addEventListener('scroll', requestTick);
+            }
+        }
+
+        // Initialize parallax if elements exist
+        if (document.querySelectorAll('[data-parallax]').length > 0) {
+            initParallax();
+        }
+
+        // Scroll to top button with smooth animation
+        const scrollToTopBtn = document.querySelector('.scroll-to-top');
+        if (scrollToTopBtn) {
+            let lastScrollTop = 0;
+
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.scrollY;
+
+                if (scrollTop > 300) {
+                    scrollToTopBtn.classList.add('visible');
+                    scrollToTopBtn.style.display = 'flex';
+                    scrollToTopBtn.style.opacity = '1';
+                    scrollToTopBtn.style.transform = 'translateY(0)';
+                } else {
+                    scrollToTopBtn.classList.remove('visible');
+                    scrollToTopBtn.style.opacity = '0';
+                    scrollToTopBtn.style.transform = 'translateY(20px)';
+                }
+
+                lastScrollTop = scrollTop;
+            });
+
+            scrollToTopBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Add loading animation for images
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img[data-src]');
+            const imageObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.getAttribute('data-src');
+                        img.classList.remove('lazy');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            images.forEach(img => imageObserver.observe(img));
+        });
+    </script>
+
+    <!-- Cart Dropdown Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartToggle = document.getElementById('cartToggle');
+            const cartDropdown = document.getElementById('cartDropdown');
+            const cartClose = document.getElementById('cartClose');
+
+            // Toggle dropdown when clicking the cart icon
+            cartToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (cartDropdown.style.display === 'none') {
+                    cartDropdown.style.display = 'block';
+                } else {
+                    cartDropdown.style.display = 'none';
+                }
+            });
+
+            // Close dropdown when clicking the close button
+            cartClose.addEventListener('click', function() {
+                cartDropdown.style.display = 'none';
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.position-relative')) {
+                    cartDropdown.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+    <!-- Loading Screen Hide Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Prevent interaction while loader is active
+            document.body.style.overflow = 'hidden';
+
+            setTimeout(function() {
+                const loadingScreen = document.getElementById('loading-screen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('inactive');
+                }
+
+                const semi = document.querySelector('.green-semicircle');
+                if (semi) {
+                    semi.classList.add('animate-semicircle');
+                }
+
+                // Re-enable user scrolling after loader animation
+                document.body.style.overflow = '';
+            }, 2500); // Show loading screen for 2500ms
+        });
+    </script>
+
+</body>
+
+</html>
